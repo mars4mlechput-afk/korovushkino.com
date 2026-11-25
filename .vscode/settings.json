@@ -1,0 +1,4 @@
+{
+    "js/ts.tsdk.path": "prod/node_modules/typescript/lib",
+    "json.schemaDownload.enable": true
+  }
