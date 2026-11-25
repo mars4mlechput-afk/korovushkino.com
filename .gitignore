@@ -17,6 +17,9 @@ prod/data/
 backend/node_modules/
 backend/.env
 
+# --- docker compose ---
+.env
+
 # --- общее ---
 .DS_Store
 *.pem
