@@ -21,18 +21,18 @@ export default function CheckoutDeliveryQuote({
 
   return (
     <div
-      className={`rounded-lg border border-[#C88C39]/45 bg-[#FFF9F0] ${
+      className={`rounded-lg border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] ${
         compact ? 'px-3 py-2.5' : 'px-4 py-3'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className={`font-medium text-[#1F1F1F] ${compact ? 'text-sm' : 'text-sm sm:text-[15px]'}`}>
+          <p className={`font-medium text-brand ${compact ? 'text-sm' : 'text-sm sm:text-[15px]'}`}>
             Стоимость доставки
           </p>
-          <p className="mt-0.5 text-xs text-[#707070] sm:text-sm">{quote.label}</p>
+          <p className="mt-0.5 text-xs text-secondary sm:text-sm">{quote.label}</p>
         </div>
-        <p className={`shrink-0 font-semibold text-[#1F1F1F] ${compact ? 'text-sm' : 'text-base'}`}>
+        <p className={`shrink-0 font-semibold text-brand ${compact ? 'text-sm' : 'text-base'}`}>
           {quote.cost === null ? '—' : `${quote.cost.toLocaleString('ru-RU')} ₽`}
         </p>
       </div>

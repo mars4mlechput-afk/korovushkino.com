@@ -13,26 +13,26 @@ export default function DeliveryPaymentPageContent() {
   const enabledMethods = deliveryPayment.paymentMethods.filter((method) => method.enabled)
 
   return (
-    <div className="bg-[#fdfbf6] pt-8 sm:py-10">
+    <div className="bg-[#fdfbf6] pt-16">
       <section className="pb-10 sm:pb-12 lg:pb-14">
-        <div className="container">
+        <div className="container max-w-[680px]">
           <TaggedHeading
             tag={resolveHeadingTag(deliveryPayment.pageTitleTag, 'h1')}
-            className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]"
+            className="typography-h2 font-medium text-brand"
           >
             {deliveryPayment.pageTitle}
           </TaggedHeading>
 
-          <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,420px)] lg:items-start lg:gap-8">
-            <div className="space-y-3 sm:space-y-4">
+          <div className="mt-6 flex flex-col sm:flex-row gap-6 lg:mt-8">
+            <div className="flex flex-col gap-3 sm:gap-4 flex-1">
               {deliveryPayment.facts.map((item) => (
                 <div
                   key={item.label}
-                  className="flex flex-wrap items-center gap-2 text-sm leading-relaxed text-[#232326] sm:text-[15px]"
+                  className="flex flex-wrap items-center gap-2 typography-body font-normal text-brand"
                 >
                   <span>{item.label}</span>
                   {item.value ? (
-                    <span className="rounded-md bg-[#FFF4E3] px-2.5 py-1 text-sm font-semibold text-[#1F1F1F] sm:text-[15px]">
+                    <span className="rounded-full bg-[var(--color-beige-300)] px-2.5 py-1 typography-body font-medium text-brand">
                       {item.value}
                     </span>
                   ) : null}
@@ -40,7 +40,7 @@ export default function DeliveryPaymentPageContent() {
               ))}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#D0D9C8] bg-[#E6F2E2]">
+            <div className="overflow-hidden rounded-xl border border-[#D0D9C8] bg-[#E6F2E2] flex-1">
               <div className="relative aspect-[4/3] w-full">
                 <ContentImage
                   src={deliveryPayment.sideImage}
@@ -56,13 +56,13 @@ export default function DeliveryPaymentPageContent() {
           <div className="mt-10 sm:mt-12">
             <TaggedHeading
               tag={resolveHeadingTag(deliveryPayment.calculatorTitleTag, 'h2')}
-              className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]"
+              className="typography-h3 font-medium text-brand"
             >
               {deliveryPayment.calculatorTitle}
             </TaggedHeading>
             <TaggedHeading
               tag={resolveHeadingTag(deliveryPayment.calculatorTextTag, 'p')}
-              className="mt-3 max-w-3xl text-sm leading-relaxed text-[#232326]/80 sm:text-[15px]"
+              className="mt-3 max-w-3xl typography-body font-normal text-brand leading-relaxed"
             >
               {deliveryPayment.calculatorText}
             </TaggedHeading>
@@ -74,23 +74,22 @@ export default function DeliveryPaymentPageContent() {
           <div className="mt-10 sm:mt-12">
             <TaggedHeading
               tag={resolveHeadingTag(deliveryPayment.paymentTitleTag, 'h2')}
-              className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]"
+              className="typography-h3 font-medium text-brand"
             >
               {deliveryPayment.paymentTitle}
             </TaggedHeading>
 
             {enabledMethods.length === 0 ? (
-              <p className="mt-4 text-sm text-[#707070]">Способы оплаты временно недоступны.</p>
+              <p className="mt-4 typography-body font-normal text-brand">Способы оплаты временно недоступны.</p>
             ) : (
-              <div className="mt-4 grid gap-2 sm:grid-cols-3 sm:gap-3">
+              <div className="mt-4">
                 {enabledMethods.map((method) => (
-                  <Link
+                  <div
                     key={method.id}
-                    href="/checkout"
-                    className="flex min-h-[48px] items-center justify-center rounded-lg border border-[#3D8C13] bg-[#3D8C13] px-3 text-center text-sm font-medium text-white transition-colors hover:bg-[#347710] sm:text-[15px]"
+                    className="mb-4 flex h-[48px] px-4 items-center justify-center rounded-lg bg-primary text-white typography-body-large font-medium"
                   >
                     {method.label}
-                  </Link>
+                  </div>
                 ))}
               </div>
             )}

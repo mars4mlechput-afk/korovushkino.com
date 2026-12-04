@@ -7,6 +7,7 @@ import { useCart } from '@/contexts/CartContext'
 import { productPublicPath } from '@/lib/productSeo'
 import type { ProductData } from '@/lib/api/productsData'
 import { formatStarString } from '@/lib/reviewRating'
+import RatingStars from '@/components/ui/RatingStars'
 
 const cartIcon = '/images/header/icon-cart.svg'
 
@@ -37,10 +38,12 @@ export default function CatalogGridCard({
   product,
   onOpen,
   rating = 0,
+  reviewCount = 0,
 }: {
   product: ProductData
   onOpen: (product: ProductData) => void
   rating?: number
+  reviewCount?: number
 }) {
   const { addItem } = useCart()
   const cardText = product.catalogCardTeaser ?? product.description
@@ -66,7 +69,7 @@ export default function CatalogGridCard({
   }
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#D1C4B2] bg-[#FFF9F0] shadow-sm transition-shadow hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[12px] border border-[var(--color-beige-300)]">
       <a
         href={productHref}
         className="absolute inset-0 z-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3D8C13] focus-visible:ring-inset"
@@ -78,31 +81,36 @@ export default function CatalogGridCard({
           src={product.images[0] ?? '/images/home/hero-bg.png'}
           alt={product.name}
           fill
-          className="object-cover"
+          className="object-cover group-hover:scale-[1.01] transition-transform ease-in-out duration-300"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           loading="lazy"
         />
+        
         <FavoriteHeartButton
           productId={product.id}
-          iconSize={18}
-          className="pointer-events-auto absolute right-3 top-3 z-[2] h-9 w-9 shadow-sm"
+          className="absolute top-[8px] right-[8px] h-[48px] w-[48px]"
         />
       </div>
 
-      <div className="relative z-[1] flex min-h-0 flex-1 flex-col bg-[#FFF9F0] px-[15px] pb-4 pt-[15px] pointer-events-none">
+      <div className="relative z-[1] flex min-h-0 flex-1 flex-col bg-[var(--color-beige-200)] px-[8px] pb-[8px] pt-[16px] md:p-[16px] pointer-events-none">
         <div className="block min-h-0 flex-1">
-          <h2 className="line-clamp-2 text-base font-bold leading-snug text-black transition-colors group-hover:text-[#3D8C13] sm:text-[17px]">
+          <h2 className="line-clamp-2 typography-body-large leading-snug text-brand transition-colors group-hover:text-primary">
             {product.name}
           </h2>
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#707070]">{cardText}</p>
-          <p className="mt-3 text-lg font-bold leading-none text-black sm:text-xl">
-            {product.price}₽
-            <span className="text-sm font-normal text-[#707070] sm:text-[15px]">/{product.series}</span>
-          </p>
+          <p className="mt-2 line-clamp-2 typography-body font-normal text-secondary">{cardText}</p>
+          {reviewCount >= 1 && (
+            <div className="mt-2">
+              <RatingStars rating={rating} />
+            </div>
+          )}
         </div>
-        <div className="relative z-[2] mt-auto flex items-end justify-between gap-3 pt-4">
-          <ProductStars rating={rating} />
+        <div className="relative z-[2] flex items-end justify-between gap-3">
+          <p className="flex flex-col justify-start mt-3 typography-h3 font-bold leading-none text-brand">
+            {product.price} ₽
+            <span className="typography-body text-secondary"> {product.series}</span>
+          </p>
           <div className="pointer-events-auto flex items-center gap-2">
+            {/*
             <button
               type="button"
               onClick={handleQuickView}
@@ -111,13 +119,14 @@ export default function CatalogGridCard({
             >
               Быстрый просмотр
             </button>
+              */}
             <button
               type="button"
               onClick={handleCart}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#B8B8B8] bg-white text-[#1a3d0f] shadow-sm transition-colors hover:border-[#3D8C13] hover:bg-[#f6fff0]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary transition-colors hover:border-[#3D8C13] hover:bg-primary-hover"
               aria-label="В корзину"
             >
-              <Image src={cartIcon} alt="" width={22} height={22} />
+              <Image src={cartIcon} alt="" width={24} height={24} />
             </button>
           </div>
         </div>

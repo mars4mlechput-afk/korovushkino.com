@@ -6,6 +6,7 @@ import { useCart } from '@/contexts/CartContext'
 import { TaggedHeading } from '@/components/ui/RenderTaggedContent'
 import type { HeadingTag } from '@/lib/contentBlocks'
 import { resolveHeadingTag } from '@/lib/contentBlocks'
+import FormattedText from '@/components/ui/FormattedText'
 
 const cartIcon = '/images/header/icon-cart.svg'
 
@@ -65,41 +66,43 @@ export default function BasketProductCard({
   }
 
   return (
-    <article className="flex min-h-0 flex-col-reverse overflow-hidden rounded-xl border border-[#E5DECF] bg-white shadow-sm md:flex-row md:items-stretch">
+    <article className="flex min-h-0 flex-col-reverse overflow-hidden rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-200)] md:flex-row md:items-stretch">
       <div className="flex min-w-0 flex-1 flex-col p-6 md:p-7 lg:p-8">
         <TaggedHeading
           tag={resolveHeadingTag(titleTag, 'h2')}
-          className="text-2xl font-bold leading-tight text-[#1F1F1F] md:text-[26px]"
+          className="typography-h3 sm:typography-h2 font-medium text-brand"
         >
           {title}
         </TaggedHeading>
+        {/*
         <div className="mt-3">
           <StarRow />
         </div>
+        */}
         <TaggedHeading
           tag={resolveHeadingTag(descriptionTag, 'p')}
-          className="mt-4 text-sm leading-relaxed text-[#232326]/85 md:text-[15px]"
+          className="mt-4 typography-body font-normal text-brand leading-[1.4]"
         >
-          {description}
+          <FormattedText text={description} />
         </TaggedHeading>
-        <div className="mt-4 space-y-1 text-sm leading-snug text-[#232326]/80 md:text-[15px]">
-          <p>На 100 гр — {nutritionPer100}</p>
+        <div className="mt-4 space-y-1 typography-body font-medium text-secondary leading-[1.4]">
+          <p>На 100 гр<br className="block" />{nutritionPer100}</p>
           <p>{calories}</p>
         </div>
-        <p className="mt-6 text-2xl font-semibold text-[#1F1F1F] md:text-[28px]">
-          {price.toLocaleString('ru-RU')}₽{' '}
-          <span className="text-base font-normal text-[#232326]/55 md:text-lg">/ 1 шт</span>
+        <p className="mt-6 typography-h2 font-medium text-brand">
+          {price.toLocaleString('ru-RU')} ₽{' '}
+          <span className="typography-body-large font-normal text-secondary">/ 1 шт</span>
         </p>
         <div className="mt-6 flex items-center gap-2">
           <button
             type="button"
             onClick={handleCart}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#B8B8B8] bg-white text-[#1a3d0f] shadow-sm transition-colors hover:border-[#3D8C13] hover:bg-[#f6fff0]"
             aria-label="В корзину"
+            className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-primary px-5 typography-body font-medium text-white transition-colors hover:bg-primary-hover"
           >
-            <Image src={cartIcon} alt="" width={22} height={22} />
+            <Image src={cartIcon} alt="" width={22} height={22} className="brightness-0 invert" /> В корзину
           </button>
-          <FavoriteHeartButton productId={id} iconSize={22} className="h-10 w-10" />
+            <FavoriteHeartButton productId={id} iconSize={22} className="h-12 w-12" />
         </div>
       </div>
 

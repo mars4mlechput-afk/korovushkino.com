@@ -23,7 +23,7 @@ function formatAddress(address: DeliveryAddress) {
 }
 
 export type SubmitOrderPayload = {
-  contact: { fullName: string; email: string }
+  contact: { fullName: string; phone: string }
   address: DeliveryAddress
   deliveryTime: DeliveryTime
   paymentMethod: PaymentMethodId
@@ -55,8 +55,7 @@ function toStoredOrder(payload: SubmitOrderPayload): StoredOrder {
     id: `ord-${Date.now()}`,
     date: new Date().toLocaleString('ru-RU'),
     name: payload.contact.fullName.trim(),
-    phone: '—',
-    email: payload.contact.email.trim(),
+    phone: payload.contact.phone.trim(),
     itemsCount: payload.items.reduce((sum, item) => sum + item.quantity, 0),
     summary: buildOrderSummary(payload.items),
     items: orderItems,
@@ -73,20 +72,16 @@ function toStoredOrder(payload: SubmitOrderPayload): StoredOrder {
 export async function submitCheckoutOrder(payload: SubmitOrderPayload) {
   const order = toStoredOrder(payload)
 
-  try {
-    const data = await request<{ ok: true; order: StoredOrder }>('/api/orders', {
-      method: 'POST',
-      body: JSON.stringify(order),
-    })
-    return data.order
-  } catch {
-    appendStoredOrder(order)
-    return order
-  } finally {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('admin-orders-updated'))
-    }
+  const data = await request<{ ok: true; order: StoredOrder }>('/api/orders', {
+    method: 'POST',
+    body: JSON.stringify(order),
+  })
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('admin-orders-updated'))
   }
+
+  return data.order
 }
 
 export async function subscribeToNewsletter(email: string, source = 'footer') {

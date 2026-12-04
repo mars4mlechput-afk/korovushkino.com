@@ -10,17 +10,17 @@ export default function BasketsPageContent() {
   const { baskets } = content
 
   return (
-    <div className="min-h-screen bg-[#fdfbf6] py-8 sm:py-10 lg:py-12">
+    <div className="min-h-screen bg-[#fdfbf6] py-16">
       <div className="container">
         <TaggedHeading
           tag={resolveHeadingTag(baskets.pageTitleTag, 'h1')}
-          className="mb-2 text-2xl font-bold text-[#1F1F1F] sm:text-3xl lg:text-4xl"
+          className="mb-4 typography-h2 font-medium text-brand"
         >
           {baskets.pageTitle}
         </TaggedHeading>
         <TaggedHeading
           tag={resolveHeadingTag(baskets.introTag, 'p')}
-          className="mb-8 max-w-2xl text-sm text-[#232326]/70 sm:mb-10 sm:text-base"
+          className="mb-8 typography-body font-normal text-brand leading-[1.4]"
         >
           {baskets.intro}
         </TaggedHeading>

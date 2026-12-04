@@ -78,21 +78,21 @@ export default function CheckoutAddressSection({
           onClick={onStartAdd}
           className={`mt-4 flex w-full items-center gap-3 rounded-lg border bg-white px-4 py-3 text-left transition-colors sm:py-3.5 ${
             invalid
-              ? 'border-[#D64545] hover:border-[#D64545]'
-              : 'border-[#C88C39]/60 hover:border-[#C88C39]'
+              ? 'border-[var(--color-orange)] hover:border-[var(--color-orange)]'
+              : 'border-[var(--color-beige-300)] hover:border-[var(--color-beige-300)]'
           }`}
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3D8C13] text-white">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white">
             <PlusIcon />
           </span>
-          <span className="text-sm text-[#1F1F1F] sm:text-[15px]">Адрес доставки</span>
+          <span className="typography-body-large font-normal text-brand">Адрес доставки</span>
         </button>
       ) : null}
 
       {address && !editing ? (
         <div className={`mt-4 space-y-3 border-t ${checkoutSectionDividerClass} pt-4`}>
           <div className="flex items-start justify-between gap-3">
-            <p className="min-w-0 text-sm leading-relaxed text-[#1F1F1F] sm:text-[15px]">
+            <p className="min-w-0 text-sm leading-relaxed text-brand sm:text-[15px]">
               {formatAddress(
                 address,
                 settings.moscowDistricts.find((item) => item.id === address.district)?.name
@@ -132,7 +132,10 @@ export default function CheckoutAddressSection({
               <select
                 value={draft.district}
                 onChange={(event) => onDraftChange({ ...draft, district: event.target.value })}
-                className={inputClass(invalidFields?.district)}
+                className={
+                  inputClass(invalidFields?.district)
+                  + '!appearance-none bg-[url("/images/chevron-down.svg")] bg-no-repeat bg-[length:16px_16px] bg-[right_16px_center] pl-4 pr-10'
+                  }
               >
                 <option value="">Район Москвы</option>
                 {settings.moscowDistricts.map((district) => (

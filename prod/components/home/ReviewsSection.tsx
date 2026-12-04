@@ -1,27 +1,29 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import LeaveReviewModal from '@/components/reviews/LeaveReviewModal'
 import ReviewAccountAvatar from '@/components/reviews/ReviewAccountAvatar'
 import { useAuth } from '@/contexts/AuthContext'
 import { useHomeContent } from '@/hooks/useHomeContent'
 import { TaggedHeading } from '@/components/ui/RenderTaggedContent'
 import { resolveHeadingTag } from '@/lib/contentBlocks'
-import { useToast } from '@/contexts/ToastContext'
 import type { HomeReviewItem } from '@/lib/homeContent'
 import { getCatalogProducts } from '@/lib/api/productsData'
 import { fetchCatalogProducts } from '@/lib/api/productsClient'
 import type { ProductData } from '@/lib/api/productsData'
 import { averageReviewRating } from '@/lib/reviewRating'
 import { selectHomePageReviews } from '@/lib/reviewsDisplay'
-import { fetchPublishedReviews, readApprovedReviews, submitUserReview } from '@/lib/userReviewsStore'
+import { fetchPublishedReviews, readApprovedReviews } from '@/lib/userReviewsStore'
+import Image from 'next/image'
+import useEmblaCarousel from 'embla-carousel-react'
+
+import { useRouter } from 'next/navigation'
 
 function StarRow({ count }: { count: number }) {
   return (
-    <div className="flex gap-0.5 text-[#C88C39]" aria-hidden>
+    <div className="flex gap-[4px] text-[#C88C39]" aria-hidden>
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={i < count ? 'opacity-100' : 'opacity-25'}>
-          ★
+          <Image src="/images/home/star-fill.svg" alt="" width={16} height={16} />
         </span>
       ))}
     </div>
@@ -29,13 +31,46 @@ function StarRow({ count }: { count: number }) {
 }
 
 export default function ReviewsSection() {
+  const router = useRouter()
   const { user, loading, openLoginModal } = useAuth()
   const { content } = useHomeContent()
-  const { showToast } = useToast()
-  const [approvedUserReviews, setApprovedUserReviews] = useState(() => readApprovedReviews())
+  const [approvedUserReviews, setApprovedUserReviews] =
+  useState<ReturnType<typeof readApprovedReviews>>([])
   const [products, setProducts] = useState<ProductData[]>(() => getCatalogProducts())
   const [index, setIndex] = useState(0)
-  const [reviewModalOpen, setReviewModalOpen] = useState(false)
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'start',
+    loop: false,
+    slidesToScroll: 1,
+    containScroll: 'trimSnaps',
+  })
+  
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
+
+  useEffect(() => {
+    if (!emblaApi) return
+  
+    const onSelect = () => {
+      setSelectedIndex(emblaApi.selectedScrollSnap())
+    }
+  
+    const onInit = () => {
+      setScrollSnaps(emblaApi.scrollSnapList())
+      onSelect()
+    }
+  
+    onInit()
+  
+    emblaApi.on('select', onSelect)
+    emblaApi.on('reInit', onInit)
+  
+    return () => {
+      emblaApi.off('select', onSelect)
+      emblaApi.off('reInit', onInit)
+    }
+  }, [emblaApi])
 
   useEffect(() => {
     const reload = () => {
@@ -92,49 +127,23 @@ export default function ReviewsSection() {
     setIndex(i)
   }, [])
 
-  const handleSubmitReview = useCallback(
-    async ({ text, rating }: { text: string; rating: number }) => {
-      const authorName =
-        [user?.firstName, user?.surname].filter(Boolean).join(' ') || user?.email || 'Покупатель'
-      const authorEmail = (user?.email || user?.login || '').trim().toLowerCase()
-      const productLabel = active?.productLabel || 'нашу продукцию'
-
-      if (!authorEmail) {
-        showToast('Войдите в аккаунт, чтобы оставить отзыв')
-        return
-      }
-
-      await submitUserReview({
-        id: `review-${Date.now()}`,
-        authorEmail,
-        authorName,
-        productId: productLabel.toLowerCase().replace(/\s+/g, '-'),
-        productLabel,
-        date: new Date().toLocaleDateString('ru-RU'),
-        rating,
-        text,
-      })
-
-      showToast('Спасибо! Отзыв отправлен на модерацию')
-    },
-    [active?.productLabel, showToast, user?.email, user?.firstName, user?.login, user?.surname]
-  )
-
   const handleLeaveReview = useCallback(() => {
     if (loading) return
+  
     if (!user) {
       openLoginModal()
       return
     }
-    setReviewModalOpen(true)
-  }, [loading, user, openLoginModal])
+  
+    router.push('/account/reviews')
+  }, [loading, user, openLoginModal, router])
 
   const tabLines = useMemo(
     () => reviews.map((item) => `${item.authorName} ${item.date}`),
     [reviews]
   )
 
-  if (!active) {
+  if (reviews.length === 0) {
     return (
       <section id="reviews" className="relative z-10 bg-[#fdfbf6] py-10 sm:py-12 lg:py-14">
         <div className="container">
@@ -152,12 +161,6 @@ export default function ReviewsSection() {
           >
             {content.reviews.leaveReviewButton}
           </button>
-          <LeaveReviewModal
-            open={reviewModalOpen}
-            onClose={() => setReviewModalOpen(false)}
-            productName="нашу продукцию"
-            onSubmit={handleSubmitReview}
-          />
         </div>
       </section>
     )
@@ -166,26 +169,42 @@ export default function ReviewsSection() {
   const averageRating = averageReviewRating(reviews)
 
   return (
-    <section id="reviews" className="relative z-10 bg-[#fdfbf6] py-10 sm:py-12 lg:py-14">
+    <section id="reviews" className="relative z-10 py-10 sm:py-12 lg:py-14">
       <div className="container">
-        <TaggedHeading
-          tag={resolveHeadingTag(content.reviews.sectionTitleTag, 'h2')}
-          className="mb-[40px] text-[36px] font-normal leading-tight text-black"
-        >
-          {content.reviews.sectionTitle}
-          {reviews.length > 0 ? (
-            <span className="ml-3 text-lg text-[#C88C39]">★ {averageRating.toFixed(1)}</span>
-          ) : null}
-        </TaggedHeading>
+        <div className="flex justify-between align-middle mb-[12px]">
+          <TaggedHeading
+            tag={resolveHeadingTag(content.reviews.sectionTitleTag, 'h2')}
+            className="typography-h3 text-brand"
+          >
+            {content.reviews.sectionTitle}
+            {/*
+            {reviews.length > 0 ? (
+              <span className="ml-3 text-lg text-[#C88C39]">★ {averageRating.toFixed(1)}</span>
+            ) : null}
+             */}
+          </TaggedHeading>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-8">
-            <div className="rounded-xl border border-[#C88C39] bg-[#FFF6E7] p-4 sm:p-5 lg:p-6">
-              <div className="rounded-lg border border-[#C88C39] bg-[#FFF6E7] p-4 sm:p-5">
+          <button
+              type="button"
+              onClick={handleLeaveReview}
+              className="pointer-events-auto text-center text-[20px] font-normal text-primary underline underline-offset-[4px] decoration-[1px]"
+            >
+              {content.reviews.leaveReviewButton}
+          </button>
+        </div>
+        <div ref={emblaRef} className="w-full">
+          <div className="flex gap-[12px] touch-pan-y">
+            {reviews.map((review) => (
+          
+              <div 
+              key={review.id}
+              className="lg:flex-[0_0_500px] flex-[0_0_90vw] rounded-[12px] p-[24px] border border-[var(--color-beige-300)] bg-[var(--color-beige-200)]">
+                {/*
                 <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <span className="inline-flex w-fit rounded-md border border-[#C88C39] bg-white px-3 py-2 text-[20px] font-normal text-black">
                     Отзыв на {active.productLabel}
                   </span>
+                  
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
@@ -209,43 +228,48 @@ export default function ReviewsSection() {
                     </button>
                   </div>
                 </div>
+                */}
 
                 <div className="text-[20px] font-normal leading-relaxed text-black">
-                  <div key={active.id} className="review-content-animate space-y-4">
+                
+                  <div className="review-content-animate space-y-4">
                     <div className="flex flex-wrap items-start gap-3">
-                      <ReviewAccountAvatar size="lg" />
+                      {/* <ReviewAccountAvatar size="lg" /> */}
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="font-normal">{active.authorName}</span>
-                          <span className="text-black/80">{active.date}</span>
+                        <div className="flex flex-col gap-2">
+                          <span className="typography-body text-[var(--color-brown-300)]">{review.date}</span>
+                          <span className="typography-body-large text-brand">{review.authorName}</span>
                         </div>
                         <div className="mt-1">
-                          <StarRow count={active.rating} />
+                          <StarRow count={review.rating} />
                         </div>
                       </div>
                     </div>
-                    <p>{active.text}</p>
+                    <p className="typography-body italic text-brand font-normal">
+                      {review.text}
+                    </p>
 
-                    {active.replyText ? (
+                    {review.replyText ? (
                       <div className="ml-10 border-t border-[#C88C39]/40 pt-4 sm:ml-14 lg:ml-16">
                         <div className="flex flex-wrap items-start gap-3">
                           <ReviewAccountAvatar size="sm" />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
                               <span className="font-normal">{content.reviews.replyAuthorLabel}</span>
-                              <span className="text-black/80">{active.replyDate}</span>
+                              <span className="text-black/80">{review.replyDate}</span>
                             </div>
-                            <p className="mt-2">{active.replyText}</p>
+                            <p className="mt-2">{review.replyText}</p>
                           </div>
                         </div>
                       </div>
                     ) : null}
+                    
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
-
+          {/*
           <aside className="relative z-10 flex min-w-0 flex-col gap-3 lg:col-span-4">
             <nav className="flex flex-col gap-3" aria-label="Список отзывов">
               {tabLines.map((line, i) => {
@@ -267,23 +291,26 @@ export default function ReviewsSection() {
                 )
               })}
             </nav>
-            <button
-              type="button"
-              onClick={handleLeaveReview}
-              className="pointer-events-auto mt-1 w-full rounded-lg bg-[#3D8C13] py-3 text-center text-[20px] font-normal text-white shadow-sm transition-all duration-200 hover:bg-[#367c11] hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88C39] focus-visible:ring-offset-2"
-            >
-              {content.reviews.leaveReviewButton}
-            </button>
           </aside>
+          */}
+        </div>
+        <div className="mt-6 flex items-center justify-center gap-[4px]">
+          {scrollSnaps.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => emblaApi?.scrollTo(i)}
+              aria-label={`Перейти к позиции ${i + 1}`}
+              aria-current={selectedIndex === i ? 'true' : undefined}
+              className={`h-[4px] rounded-full transition-all duration-300 ${
+                selectedIndex === i
+                  ? 'w-[68px] bg-[var(--color-brown-300)]'
+                  : 'w-[32px] bg-[var(--color-brown-300)] opacity-50'
+              }`}
+            />
+          ))}
         </div>
       </div>
-
-      <LeaveReviewModal
-        open={reviewModalOpen}
-        onClose={() => setReviewModalOpen(false)}
-        productName={active.productLabel}
-        onSubmit={handleSubmitReview}
-      />
     </section>
   )
 }

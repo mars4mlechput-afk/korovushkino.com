@@ -23,12 +23,13 @@ export default function AccountSidebar() {
   }
 
   return (
-    <aside className="rounded-xl border border-[#D2B48C] bg-[#FFF8E7] p-5 sm:p-6 lg:sticky lg:top-28 lg:self-start">
+    <aside className="rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-200)] p-5 sm:p-6 lg:sticky lg:top-28 lg:self-start">
+      {/*
       <div className="mb-5 flex items-center gap-2.5 border-b border-[#D2B48C]/50 pb-5">
         <AccountNavIcon type={activeItem.icon} />
-        <h2 className="text-base font-bold text-black sm:text-lg">{activeItem.label}</h2>
+        <h2 className="typography-body-large font-semibold text-brand">{activeItem.label}</h2>
       </div>
-
+        */}
       <nav aria-label="Разделы личного кабинета">
         <ul className="space-y-1">
           {ACCOUNT_NAV_ITEMS.map((item) => {
@@ -37,10 +38,10 @@ export default function AccountSidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm transition-colors sm:text-[15px] ${
+                  className={`flex items-center gap-3 rounded-lg px-2 py-2.5 typography-body font-medium transition-colors ${
                     active
-                      ? 'bg-white/80 font-medium text-[#1F1F1F]'
-                      : 'text-[#232326]/80 hover:bg-white/50 hover:text-[#1F1F1F]'
+                      ? 'bg-[var(--color-beige-100)] text-brand font-semibold'
+                      : 'text-brand hover:bg-white/50 hover:text-brand'
                   }`}
                   aria-current={active ? 'page' : undefined}
                 >
@@ -57,9 +58,9 @@ export default function AccountSidebar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left text-sm text-[#232326]/80 transition-colors hover:bg-white/50 hover:text-[#1F1F1F] sm:text-[15px]"
+          className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 typography-body font-medium text-brand transition-colors hover:bg-white/50 hover:text-brand"
         >
-          <svg className="h-5 w-5 shrink-0 text-[#707070]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+          <svg className="h-5 w-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
             <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Выход

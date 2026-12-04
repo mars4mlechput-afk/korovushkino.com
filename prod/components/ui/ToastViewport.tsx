@@ -19,7 +19,7 @@ export default function ToastViewport({ toasts }: { toasts: ToastItem[] }) {
 
   return createPortal(
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-14 z-[9999] flex flex-col items-center gap-2 px-4 sm:bottom-18"
+      className="pointer-events-none fixed inset-x-0 top-16 z-[9999] flex flex-col items-center gap-2 px-4 sm:bottom-18"
       aria-live="polite"
       aria-atomic="true"
     >

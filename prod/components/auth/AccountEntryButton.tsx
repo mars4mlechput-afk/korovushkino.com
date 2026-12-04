@@ -13,7 +13,7 @@ export default function AccountEntryButton({ className, onNavigate }: AccountEnt
   const { user, loading, openLoginModal } = useAuth()
 
   const icon = (
-    <Image src="/images/header/icon-account.svg" alt="" width={22} height={22} />
+    <Image src="/images/header/icon-account.svg" alt="" width={28} height={28} className="group-hover:scale-105 transition-transform" />
   )
 
   if (loading) {

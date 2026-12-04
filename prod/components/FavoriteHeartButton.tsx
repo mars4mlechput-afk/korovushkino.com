@@ -1,6 +1,7 @@
 'use client'
 
 import { useFavorites } from '@/contexts/FavoritesContext'
+import Image from 'next/image'
 
 const FAVORITE_ACTIVE = '#BD1B1B'
 const FAVORITE_INACTIVE = '#0B2B05'
@@ -42,7 +43,7 @@ function HeartIcon({ filled, size }: { filled: boolean; size: number }) {
 
 export default function FavoriteHeartButton({
   productId,
-  iconSize = 22,
+  iconSize = 28,
   className = '',
 }: FavoriteHeartButtonProps) {
   const { toggleFavorite, isFavorite } = useFavorites()
@@ -50,17 +51,26 @@ export default function FavoriteHeartButton({
 
   return (
     <button
-      type="button"
-      onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        toggleFavorite(productId)
-      }}
-      aria-pressed={active}
-      aria-label={active ? 'Убрать из избранного' : 'В избранное'}
-      className={`inline-flex shrink-0 items-center justify-center rounded-[10px] border border-neutral-400/90 bg-white text-[#232326] shadow-sm transition-colors hover:border-neutral-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3D8C13] focus-visible:ring-offset-2 ${className}`}
-    >
-      <HeartIcon filled={active} size={iconSize} />
-    </button>
+    type="button"
+    onClick={(e) => {
+      e.preventDefault()
+      e.stopPropagation()
+      toggleFavorite(productId)
+    }}
+    aria-pressed={active}
+    aria-label={active ? 'Убрать из избранного' : 'В избранное'}
+    className={`inline-flex shrink-0 items-center justify-center rounded-[10px] pointer-events-auto bg-[color-mix(in_srgb,var(--color-brown-500)_25%,transparent)] aria-pressed:hover:bg-[color-mix(in_srgb,var(--color-brown-500)_50%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-brown-500)_50%,transparent)] ${className}`}
+  >
+    <Image
+      src={active
+        ? '/images/header/icon-favorites-active.svg'
+        : '/images/header/icon-favorites.svg'
+      }
+      width={iconSize}
+      height={iconSize}
+      alt=""
+      className="pointer-events-none"
+    />
+  </button>
   )
 }

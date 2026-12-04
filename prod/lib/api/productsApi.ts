@@ -18,9 +18,26 @@ function findProduct(
 export async function getProducts(): Promise<Record<string, ProductData>> {
   try {
     const fileContent = await readFile(PRODUCTS_FILE, 'utf-8')
-    return JSON.parse(fileContent)
+    const products = JSON.parse(fileContent)
+
+    if (
+      !products ||
+      typeof products !== 'object' ||
+      Array.isArray(products) ||
+      Object.keys(products).length === 0
+    ) {
+      throw new Error('Invalid or empty product catalog')
+    }
+
+    return products
   } catch (error) {
-    // Возвращаем данные из productsData
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(
+        'Product catalog is missing or invalid. Run export-products.js before building.',
+        { cause: error }
+      )
+    }
+
     return productsData
   }
 }

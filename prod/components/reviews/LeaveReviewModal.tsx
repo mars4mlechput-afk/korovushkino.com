@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useState } from 'react'
 import ModalOverlay, { ModalPanel } from '@/components/ui/ModalOverlay'
 import { useScrollLock } from '@/lib/useScrollLock'
+import Image from 'next/image'
+import Button from '@/components/ui/Button'
 
 type LeaveReviewModalProps = {
   open: boolean
@@ -11,20 +13,45 @@ type LeaveReviewModalProps = {
   onSubmit?: (payload: { text: string; rating: number }) => void | Promise<void>
 }
 
-function RatingPicker({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+function RatingPicker({
+  value,
+  onChange,
+  size = 32,
+  className = '',
+}: {
+  value: number
+  onChange: (value: number) => void
+  size?: number
+  className?: string
+}) {
   return (
-    <div className="flex gap-1" role="group" aria-label="Оценка">
+    <div
+      className={`inline-flex items-center gap-1 ${className}`}
+      role="group"
+      aria-label="Оценка"
+    >
       {Array.from({ length: 5 }, (_, index) => {
         const score = index + 1
+
         return (
           <button
             key={score}
             type="button"
             onClick={() => onChange(score)}
-            className={`text-2xl transition-colors ${score <= value ? 'text-[#C88C39]' : 'text-[#C8C8C8] hover:text-[#C88C39]/70'}`}
+            className="cursor-pointer transition-transform hover:scale-110"
             aria-label={`${score} из 5`}
+            aria-pressed={score === value}
           >
-            ★
+            <Image
+              src={
+                score <= value
+                  ? '/images/home/star-fill.svg'
+                  : '/images/home/star.svg'
+              }
+              width={size}
+              height={size}
+              alt=""
+            />
           </button>
         )
       })}
@@ -85,7 +112,7 @@ export default function LeaveReviewModal({
     <ModalOverlay onClose={onClose}>
       <ModalPanel
         aria-labelledby="leave-review-title"
-        className="w-full max-w-[640px] rounded-2xl border border-[#E5DECF] bg-[#FFF8ED] px-5 py-6 shadow-xl sm:px-8 sm:py-8"
+        className="w-full max-w-[640px] rounded-2xl bg-[var(--color-beige-200)] px-5 py-6 shadow-xl sm:px-8 sm:py-8"
       >
         <button
           type="button"
@@ -105,15 +132,15 @@ export default function LeaveReviewModal({
 
         <h2
           id="leave-review-title"
-          className="pr-8 text-xl font-normal leading-snug sm:text-2xl"
+          className="pr-8 typography-h3"
         >
-          <span className="text-[#707070]">Отзыв на </span>
-          <span className="text-black">{productName}</span>
+          <span className="text-secondary">Отзыв на </span>
+          <span className="text-brand">{productName}</span>
         </h2>
 
         <form onSubmit={handleSubmit} className="mt-5 sm:mt-6">
           <div className="mb-4">
-            <span className="mb-2 block text-sm text-[#707070]">Ваша оценка</span>
+            <span className="mb-4 block typography-body font-medium text-secondary">Ваша оценка</span>
             <RatingPicker value={rating} onChange={setRating} />
           </div>
 
@@ -126,17 +153,18 @@ export default function LeaveReviewModal({
             onChange={(event) => setText(event.target.value)}
             placeholder="Здравствуйте..."
             rows={6}
-            className="w-full resize-none rounded-xl border border-[#E5DECF] bg-white px-4 py-3 text-base leading-relaxed text-[#1F1F1F] outline-none transition-[box-shadow] placeholder:text-[#232326]/35 focus:border-[#438E1B] focus:ring-2 focus:ring-[#438E1B]/20 sm:min-h-[180px] sm:px-5 sm:py-4"
+            className="w-full resize-none rounded-xl border border-[var(--color-beige-300)] bg-white px-4 py-3 typography-body leading-relaxed text-brand outline-none transition-[box-shadow] placeholder:text-secondary focus:border-primary focus:ring-0 sm:min-h-[180px] sm:px-5 sm:py-4"
           />
 
           <div className="mt-5 flex justify-end sm:mt-6">
-            <button
+            <Button
+              variant="primary"
+              size="lg"
               type="submit"
               disabled={submitting || !text.trim()}
-              className="rounded-full bg-[#3D8C13] px-8 py-2.5 text-base font-medium text-white transition-colors hover:bg-[#367c11] disabled:cursor-not-allowed disabled:opacity-60 sm:px-10 sm:py-3"
             >
               {submitting ? 'Отправляем...' : 'Отправить'}
-            </button>
+            </Button>
           </div>
         </form>
       </ModalPanel>

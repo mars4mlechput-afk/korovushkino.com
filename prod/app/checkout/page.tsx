@@ -30,7 +30,7 @@ import { useEnabledPaymentMethods } from '@/hooks/useEnabledPaymentMethods'
 import { isMoscowCity } from '@/lib/deliveryPricing'
 
 type CheckoutFieldErrors = {
-  contact: { fullName?: boolean; email?: boolean }
+  contact: { fullName?: boolean; phone?: boolean }
   address: boolean
   addressFields: Partial<Record<keyof DeliveryAddress, boolean>>
   deliveryTime: boolean
@@ -82,7 +82,7 @@ function buildCheckoutFieldErrors({
   return {
     contact: {
       fullName: !contact.fullName.trim(),
-      email: !contact.email.trim(),
+      phone: !contact.phone.trim(),
     },
     address:
       !address ||
@@ -106,7 +106,7 @@ export default function CheckoutPage() {
 
   const [hydrated, setHydrated] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
-  const [contact, setContact] = useState<CheckoutContact>({ fullName: '', email: '' })
+  const [contact, setContact] = useState<CheckoutContact>({ fullName: '', phone: '' })
   const [address, setAddress] = useState<DeliveryAddress | null>(null)
   const [addressEditing, setAddressEditing] = useState(false)
   const [addressDraft, setAddressDraft] = useState<DeliveryAddress>(EMPTY_ADDRESS)
@@ -134,7 +134,7 @@ export default function CheckoutPage() {
     const fullName = [user.surname, user.firstName].filter(Boolean).join(' ').trim()
     setContact((prev) => ({
       fullName: prev.fullName || fullName,
-      email: prev.email || user.email || '',
+      phone: prev.phone || user.phone || '',
     }))
   }, [user])
 
@@ -158,7 +158,7 @@ export default function CheckoutPage() {
   const canSubmit =
     items.length > 0 &&
     contact.fullName.trim() !== '' &&
-    contact.email.trim() !== '' &&
+    contact.phone.trim() !== '' &&
     address !== null &&
     deliveryTime !== null &&
     paymentMethod !== null &&
@@ -299,6 +299,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-[#fdfbf6]">
       <section className="py-8 sm:py-10 lg:py-12">
         <div className="container">
+          {/*
           <nav className="mb-4 text-sm text-[#232326]/55 sm:text-[15px]" aria-label="Навигация">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -320,8 +321,8 @@ export default function CheckoutPage() {
               <li className="text-[#232326]">Оформление заказа</li>
             </ol>
           </nav>
-
-          <h1 className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]">
+          */}
+          <h1 className="typography-h3 text-brand text-center">
             Оформление заказа
           </h1>
 

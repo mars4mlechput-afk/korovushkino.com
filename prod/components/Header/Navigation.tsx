@@ -17,8 +17,8 @@ export default function Navigation() {
     <nav className="hidden lg:flex items-center gap-8">
       {NAVIGATION_ITEMS.map((item) => {
         const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
-        const className = `text-sm font-normal text-[#FFFFFF] hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] ${
-          isActive ? 'underline underline-offset-[6px] decoration-[#FFFFFF]' : ''
+        const className = `typography-body font-medium text-[#FFFFFF]/85 hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] ${
+          isActive ? 'underline underline-offset-[6px] decoration-[#FFFFFF] text-white' : ''
         }`
 
         return (

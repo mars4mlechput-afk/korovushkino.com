@@ -5,13 +5,14 @@ import { usePathname, useRouter } from 'next/navigation'
 import ModalOverlay, { ModalPanel } from '@/components/ui/ModalOverlay'
 import { useAuth } from '@/contexts/AuthContext'
 import { useScrollLock } from '@/lib/useScrollLock'
+import Button from '@/components/ui/Button'
 
 type ModalView = 'email' | 'code'
 
 const CODE_LENGTH = 6
 
 const inputClassName =
-  'w-full rounded-lg border border-[#D2B48C] bg-white px-4 py-3.5 text-base text-[#1F1F1F] outline-none transition-colors placeholder:text-[#232326]/40 focus:border-[#3D8C13] focus:ring-2 focus:ring-[#3D8C13]/15'
+  'w-full rounded-lg border border-[var(--color-beige-300)] bg-white px-4 py-3.5 text-base text-brand outline-none transition-colors placeholder:text-secondary focus:border-primary focus:ring-0'
 
 const outlineButtonClassName =
   'flex w-full items-center justify-center rounded-lg border border-[#D2B48C] bg-white px-4 py-3.5 text-base font-normal text-[#1F1F1F] transition-colors hover:bg-[#FFF6E7]'
@@ -154,12 +155,12 @@ export default function AuthModal() {
 
   return (
     <ModalOverlay onClose={closeLoginModal} backdropClassName="bg-black/50">
-      <ModalPanel className="w-full max-w-[420px] rounded-2xl border border-[#D2B48C]/60 bg-[#FFF6E7] px-6 py-8 shadow-xl sm:px-8 sm:py-10">
+      <ModalPanel className="w-full max-w-[420px] rounded-2xl bg-[var(--color-beige-200)] px-6 py-8 shadow-xl sm:px-8 sm:py-10">
         {view === 'email' ? (
           <form onSubmit={(event) => void handleEmailSubmit(event)} className="space-y-5">
             <div className="text-center">
-              <h2 className="text-2xl font-normal text-[#1F1F1F]">Авторизация</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#232326]/80">
+              <h2 className="typography-h2 text-brand">Авторизация</h2>
+              <p className="mt-3 typography-body text-brand font-normal">
                 {emailCodeRequired
                   ? 'Введите почту, чтобы войти или зарегистрироваться. Мы отправим код подтверждения на email.'
                   : 'Введите почту, чтобы войти или зарегистрироваться.'}
@@ -178,6 +179,7 @@ export default function AuthModal() {
 
             {error ? <p className="text-center text-sm text-red-600">{error}</p> : null}
 
+            {/*
             <button type="submit" disabled={!consent || submitting} className={primaryButtonClassName}>
               {submitting
                 ? emailCodeRequired
@@ -187,13 +189,24 @@ export default function AuthModal() {
                   ? 'Получить код'
                   : 'Войти'}
             </button>
-
-            <label className="flex items-start gap-2 text-xs leading-relaxed text-[#232326]/70">
+            */}
+            <Button 
+            className="w-full disabled:cursor-not-allowed disabled:opacity-60"
+            variant="primary" size="lg" type="submit" disabled={!consent || submitting}>            
+              {submitting
+                ? emailCodeRequired
+                  ? 'Отправляем код...'
+                  : 'Входим...'
+                : emailCodeRequired
+                  ? 'Получить код'
+                  : 'Войти'}
+            </Button>
+            <label className="flex items-start gap-2 text-sm leading-relaxed text-brand font-normal">
               <input
                 type="checkbox"
                 checked={consent}
                 onChange={(event) => setConsent(event.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#D2B48C] text-[#3D8C13] focus:ring-[#3D8C13]"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#D2B48C] text-brand"
               />
               <span>
                 Входя или регистрируясь, вы соглашаетесь с условиями оферты и политикой конфиденциальности.

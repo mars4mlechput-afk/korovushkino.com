@@ -24,90 +24,85 @@ export default function AboutPageContent() {
   const { about } = content
 
   return (
-    <div className="min-h-screen bg-[#fdfbf6]">
-      <div className="h-1 w-full bg-[#3D8C13]" aria-hidden />
+    <div className="min-h-screen bg-background">
+      <div className="h-1 w-full" aria-hidden />
 
-      <section className="py-10 sm:py-12 lg:py-14">
-        <div className="container">
+      <section className="py-16">
+        <div className="container max-w-[680px]">
           <TaggedHeading
             tag={resolveHeadingTag(about.pageTitleTag, 'h1')}
-            className="mb-10 text-[36px] font-normal leading-tight text-black sm:mb-[40px] lg:mb-[40px]"
+            className="mb-10 typography-h2 font-medium text-brand"
           >
             {about.pageTitle}
           </TaggedHeading>
 
-          <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-7">
-              <AboutImage src={about.origin.image} alt={about.origin.imageAlt} />
-            </div>
-            <div className="lg:col-span-5">
+          <div className="mb-10 flex flex-col gap-6">
               <TaggedHeading
                 tag={resolveHeadingTag(about.origin.titleTag, 'h2')}
-                className="mb-3 text-[20px] font-bold leading-snug text-black"
+                className="typography-h3 font-medium text-brand"
               >
                 {about.origin.title}
               </TaggedHeading>
+            <div className="flex-1 bg-[var(--color-beige-200)] flex flex-col gap-8 p-8 rounded-3xl justify-center items-center">
               <RenderContentBlocks
                 blocks={about.origin.blocks}
-                className="space-y-4 text-[16px] font-normal leading-relaxed text-black"
+                className="space-y-4 typography-body font-normal text-brand leading-[1.4]"
               />
+            </div>
+            <div className="flex-1">
+              <AboutImage src={about.origin.image} alt={about.origin.imageAlt} />
             </div>
           </div>
 
-          <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="mb-10 flex flex-col gap-6">
               <TaggedHeading
                 tag={resolveHeadingTag(about.farm.titleTag, 'h2')}
-                className="mb-3 text-[20px] font-bold leading-snug text-black"
+                className="typography-h3 font-medium text-brand"
               >
                 {about.farm.title}
               </TaggedHeading>
-              <RenderContentBlocks
-                blocks={about.farm.blocks}
-                className="space-y-4 text-[16px] font-normal leading-relaxed text-black"
-              />
+              <div className="flex-1 bg-[var(--color-beige-200)] flex flex-col gap-4 p-8 rounded-3xl justify-center items-center">
+                <RenderContentBlocks
+                  blocks={about.farm.blocks}
+                  className="space-y-4 typography-body font-normal text-brand leading-[1.4]"
+                />
             </div>
-            <div className="lg:col-span-5">
-              <AboutImage
-                src={about.farm.image}
-                alt={about.farm.imageAlt}
-                sizes="(max-width: 1024px) 100vw, 42vw"
-              />
+            <div className="flex-1">
+              <AboutImage src={about.farm.image} alt={about.farm.imageAlt} />
             </div>
           </div>
 
-          <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-7">
-              <AboutImage src={about.production.image} alt={about.production.imageAlt} />
-            </div>
-            <div className="lg:col-span-5">
-              <TaggedHeading
-                tag={resolveHeadingTag(about.production.titleTag, 'h2')}
-                className="mb-3 text-[20px] font-bold leading-snug text-black"
-              >
-                {about.production.title}
-              </TaggedHeading>
+          <div className="mb-10 flex flex-col gap-6">
+            <TaggedHeading
+              tag={resolveHeadingTag(about.production.titleTag, 'h2')}
+              className="typography-h3 font-medium text-brand"
+            >
+              {about.production.title}
+            </TaggedHeading>
+            <div className="flex-1 bg-[var(--color-beige-200)] flex flex-col gap-6 p-8 rounded-3xl justify-center items-center">
               <RenderContentBlocks
                 blocks={about.production.blocks}
-                className="space-y-4 text-[16px] font-normal leading-relaxed text-black"
+                className="space-y-4 typography-body font-normal text-brand leading-[1.4]"
               />
+            </div>
+            <div className="flex-1">
+              <AboutImage src={about.production.image} alt={about.production.imageAlt} />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="flex flex-col gap-6">
               <TaggedHeading
                 tag={resolveHeadingTag(about.why.titleTag, 'h2')}
-                className="mb-3 text-[20px] font-bold leading-snug text-black"
+                className="typography-h3 font-medium text-brand"
               >
                 {about.why.title}
               </TaggedHeading>
-              <RenderContentBlocks
-                blocks={about.why.blocks}
-                className="space-y-4 text-[16px] font-normal leading-relaxed text-black"
-              />
-            </div>
-            <div className="hidden min-h-[1px] lg:col-span-5 lg:block" aria-hidden />
+              <div className="flex-1 bg-[var(--color-beige-200)] flex flex-col gap-6 p-8 rounded-3xl justify-center items-center">
+                <RenderContentBlocks
+                  blocks={about.why.blocks}
+                  className="space-y-4 typography-body font-normal text-brand leading-[1.4]"
+                />
+              </div>
           </div>
         </div>
       </section>

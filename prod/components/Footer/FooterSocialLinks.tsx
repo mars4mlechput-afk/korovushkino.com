@@ -16,7 +16,7 @@ function SocialIcon({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#4A4A4A] text-white transition-colors hover:bg-[#3d3d3d] sm:h-10 sm:w-10"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-brown-300)] text-white transition-colors hover:bg-[#3d3d3d] sm:h-10 sm:w-10"
     >
       {children}
     </a>

@@ -48,6 +48,8 @@ export function buildPreviewProduct(payload: Record<string, unknown>, existingId
         .map((item) => item.trim())
         .filter(Boolean)
 
+  const og = payload.openGraph as ProductData['openGraph']
+  
   return {
     id,
     name,
@@ -60,6 +62,7 @@ export function buildPreviewProduct(payload: Record<string, unknown>, existingId
       ? (payload.descriptionBlocks as DescriptionBlock[])
       : undefined,
     briefDescription: String(payload.briefDescription || '').trim(),
+    ...resolvePreviewExtraInfo(payload, existingId),
     catalogCardTeaser: String(payload.catalogCardTeaser || '').trim() || undefined,
     modalNutrition:
       payload.modalNutrition &&
@@ -87,7 +90,22 @@ export function buildPreviewProduct(payload: Record<string, unknown>, existingId
         String((payload.seo as { keywords?: string } | undefined)?.keywords || '').trim() ||
         undefined,
     },
+    openGraph: {
+      title: String(og?.title || '').trim() || undefined,
+      description: String(og?.description || '').trim() || undefined,
+      image: String(og?.image || '').trim() || undefined,
+      imageAlt: String(og?.imageAlt || '').trim() || undefined,
+    },
   }
+}
+
+function resolvePreviewExtraInfo(payload: Record<string, unknown>, existingId?: string) {
+  if (Object.prototype.hasOwnProperty.call(payload, 'extraInfo')) {
+    return { extraInfo: String(payload.extraInfo ?? '').trim() }
+  }
+  if (!existingId) return {}
+  const previous = getPreviewProduct(existingId)?.extraInfo
+  return typeof previous === 'string' ? { extraInfo: previous } : {}
 }
 
 export function suggestPreviewProductId(name: string) {

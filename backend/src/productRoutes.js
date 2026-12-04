@@ -6,6 +6,7 @@ import {
   deleteProduct,
   getProduct,
   getProductImage,
+  getProductOgImage,
   getProductOrder,
   listCatalogCards,
   listProducts,
@@ -51,6 +52,39 @@ router.get("/products/:id/image/:index", async (req, res) => {
   }
 });
 
+/** Serve public Open Graph product image. */
+router.get("/products/:id/og-image", async (req, res) => {
+  try {
+    const image = await getProductOgImage(req.params.id);
+
+    if (!image) {
+      return res.status(404).json({
+        error: "Изображение не найдено",
+      });
+    }
+
+    if (image.redirectTo) {
+      res.set("Cache-Control", "public, max-age=300");
+      return res.redirect(302, image.redirectTo);
+    }
+
+    res.set({
+      "Content-Type": image.contentType || "image/jpeg",
+      "Cache-Control": "public, max-age=300",
+      "Content-Length": String(image.buffer.length),
+      "X-Content-Type-Options": "nosniff",
+    });
+
+    return res.send(image.buffer);
+  } catch (err) {
+    console.error(err);
+
+    return res.status(500).json({
+      error: "Не удалось загрузить OG-изображение",
+    });
+  }
+});
+
 router.get("/products/:id", async (req, res) => {
   try {
     const product = await getProduct(req.params.id);
@@ -70,11 +104,21 @@ router.get("/products/:id", async (req, res) => {
         })
       : [];
 
+      const openGraph = product.openGraph
+      ? {
+          ...product.openGraph,
+          image: product.openGraph.image?.startsWith("data:image/")
+            ? `/api/products/${encodeURIComponent(product.id)}/og-image/`
+            : product.openGraph.image,
+        }
+      : undefined;
+
     res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
     return res.json({
       product: {
         ...product,
         images: images.length ? images : ["/images/home/hero-bg.png"],
+        openGraph,
       },
     });
   } catch (err) {
@@ -123,7 +167,25 @@ adminRouter.post("/products", async (req, res) => {
 
 adminRouter.put("/products/:id", async (req, res) => {
   try {
-    const product = normalizeProduct(req.body || {}, req.params.id);
+    const body = req.body || {};
+    const product = normalizeProduct(body, req.params.id);
+    // Preserve optional fields omitted from the update payload.
+    const hasExtraInfo = Object.prototype.hasOwnProperty.call(body, "extraInfo");
+    const hasOpenGraph = Object.prototype.hasOwnProperty.call(body, "openGraph");
+
+    if (!hasExtraInfo || !hasOpenGraph) {
+      const existing = await getProduct(req.params.id);
+
+      if (existing) {
+        if (!hasExtraInfo && typeof existing.extraInfo === "string") {
+          product.extraInfo = existing.extraInfo;
+        }
+
+        if (!hasOpenGraph && existing.openGraph) {
+          product.openGraph = existing.openGraph;
+        }
+      }
+    }
     const updated = await updateProduct(req.params.id, product);
     return res.json({ product: updated });
   } catch (err) {

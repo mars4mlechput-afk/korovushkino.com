@@ -24,6 +24,7 @@ export type AdminProductFormValues = {
   price: string
   description: string
   briefDescription: string
+  extraInfo: string
   catalogCardTeaser: string
   extraImages: string[]
   macrosPer100g: string
@@ -31,6 +32,10 @@ export type AdminProductFormValues = {
   seoTitle: string
   seoDescription: string
   seoKeywords: string
+  ogTitle: string
+  ogDescription: string
+  ogImage: string
+  ogImageAlt: string
   mainImageAlt: string
   descriptionBlocks: DescriptionBlock[]
   imageAlts: string[]
@@ -46,6 +51,7 @@ function toFormValues(product?: ProductData | null): AdminProductFormValues {
     price: product ? String(product.price) : '',
     description: product?.description ?? '',
     briefDescription: product?.briefDescription ?? '',
+    extraInfo: product?.extraInfo ?? '',
     catalogCardTeaser: product?.catalogCardTeaser ?? '',
     extraImages: product?.images?.slice(1).filter(Boolean) ?? [],
     macrosPer100g: product?.modalNutrition?.macrosPer100g ?? '',
@@ -53,6 +59,10 @@ function toFormValues(product?: ProductData | null): AdminProductFormValues {
     seoTitle: product?.seo?.title ?? '',
     seoDescription: product?.seo?.description ?? '',
     seoKeywords: product?.seo?.keywords ?? '',
+    ogTitle: product?.openGraph?.title ?? '',
+    ogDescription: product?.openGraph?.description ?? '',
+    ogImage: product?.openGraph?.image ?? '',
+    ogImageAlt: product?.openGraph?.imageAlt ?? '',
     mainImageAlt: product?.imageAlts?.[0] ?? product?.name ?? '',
     descriptionBlocks: product?.descriptionBlocks?.length
       ? product.descriptionBlocks
@@ -106,6 +116,7 @@ export default function AdminProductForm({
         description: values.descriptionBlocks.map((block) => block.text).join('\n\n'),
         descriptionBlocks: values.descriptionBlocks.filter((block) => block.text.trim()),
         briefDescription: values.briefDescription,
+        extraInfo: values.extraInfo,
         catalogCardTeaser: values.catalogCardTeaser,
         images: buildImagesList(mainImage, values.extraImages),
         imageAlts: buildImageAlts(mainImage, values.extraImages, values.mainImageAlt, values.imageAlts),
@@ -117,6 +128,12 @@ export default function AdminProductForm({
           title: values.seoTitle,
           description: values.seoDescription,
           keywords: values.seoKeywords,
+        },
+        openGraph: {
+          title: values.ogTitle,
+          description: values.ogDescription,
+          image: values.ogImage,
+          imageAlt: values.ogImageAlt,
         },
       })
     } catch (err) {
@@ -277,6 +294,16 @@ export default function AdminProductForm({
           </label>
 
           <label className="block sm:col-span-2">
+            <span className="mb-1.5 block text-xs text-[#707070]">Дополнительная информация</span>
+            <textarea
+              rows={4}
+              value={values.extraInfo}
+              onChange={(event) => updateField('extraInfo', event.target.value)}
+              className={`${adminInputClass} resize-y`}
+            />
+          </label>
+
+          <label className="block sm:col-span-2">
             <span className="mb-1.5 block text-xs text-[#707070]">Текст на карточке каталога</span>
             <textarea
               rows={2}
@@ -428,6 +455,78 @@ export default function AdminProductForm({
               onChange={(event) => updateField('seoKeywords', event.target.value)}
               className={adminInputClass}
               placeholder="свинина, шея, фермерское мясо"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="space-y-4 border-t border-[#e8eaef] pt-5">
+        <div>
+          <h3 className="text-sm font-semibold text-[#1F1F1F]">
+            Open Graph
+          </h3>
+          <p className="mt-1 text-xs text-[#707070]">
+            Настройки отображения товара в социальных сетях
+            и мессенджерах.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4">
+          <label className="block">
+            <span className="mb-1.5 block text-xs text-[#707070]">
+              OG Title
+            </span>
+            <input
+              type="text"
+              value={values.ogTitle}
+              onChange={(event) =>
+                updateField('ogTitle', event.target.value)
+              }
+              className={adminInputClass}
+              placeholder="По умолчанию используется SEO Title"
+            />
+          </label>
+
+          <label className="block">
+            <span className="mb-1.5 block text-xs text-[#707070]">
+              OG Description
+            </span>
+            <textarea
+              rows={3}
+              value={values.ogDescription}
+              onChange={(event) =>
+                updateField('ogDescription', event.target.value)
+              }
+              className={`${adminInputClass} resize-y`}
+              placeholder="По умолчанию используется SEO Description"
+            />
+          </label>
+
+          <AdminImageField
+            label="OG Image"
+            value={values.ogImage}
+            onChange={(url) => updateField('ogImage', url)}
+            onRemove={() => updateField('ogImage', '')}
+            previewAspect="og"
+          />
+
+          <p className="text-xs text-[#707070]">
+            Рекомендуемый размер: 1200 × 630 px.
+            Если изображение не выбрано, используется главное фото товара.
+          </p>
+
+          <label className="block">
+            <span className="mb-1.5 block text-xs text-[#707070]">
+              OG Image Alt
+            </span>
+            <input
+              type="text"
+              value={values.ogImageAlt}
+              onChange={(event) =>
+                updateField('ogImageAlt', event.target.value)
+              }
+              className={adminInputClass}
+              placeholder="Описание изображения"
             />
           </label>
         </div>

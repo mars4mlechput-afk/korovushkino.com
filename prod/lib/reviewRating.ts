@@ -1,5 +1,6 @@
 import type { HomeReviewItem } from '@/lib/homeContent'
 
+
 export function averageReviewRating(reviews: Pick<HomeReviewItem, 'rating'>[]) {
   if (!reviews.length) return 0
   const sum = reviews.reduce((acc, item) => acc + (Number(item.rating) || 0), 0)

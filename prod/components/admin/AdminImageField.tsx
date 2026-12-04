@@ -11,7 +11,7 @@ type AdminImageFieldProps = {
   alt?: string
   onAltChange?: (alt: string) => void
   onRemove?: () => void
-  previewAspect?: 'square' | 'video' | 'wide'
+  previewAspect?: 'square' | 'video' | 'wide' | 'og'
 }
 
 export default function AdminImageField({
@@ -29,10 +29,12 @@ export default function AdminImageField({
   const [error, setError] = useState('')
   const trimmed = value.trim()
   const aspectClass =
-    previewAspect === 'square'
-      ? 'aspect-square max-w-[220px]'
-      : previewAspect === 'wide'
-        ? 'aspect-[21/9] w-full'
+  previewAspect === 'square'
+    ? 'aspect-square max-w-[220px]'
+    : previewAspect === 'wide'
+      ? 'aspect-[21/9] w-full'
+      : previewAspect === 'og'
+        ? 'aspect-[1200/630] w-full max-w-[480px]'
         : 'aspect-video w-full max-w-[320px]'
 
   async function handleFileSelect(file: File | undefined) {

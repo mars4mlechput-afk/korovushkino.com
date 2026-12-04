@@ -1,5 +1,7 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -8,6 +10,7 @@ import Navigation from './Navigation'
 import MobileMenu from './MobileMenu'
 import AccountEntryButton from '@/components/auth/AccountEntryButton'
 import FavoritesEntryButton from '@/components/auth/FavoritesEntryButton'
+import { HeadingTag } from '../../lib/contentBlocks';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -15,73 +18,58 @@ export default function Header() {
   const cartCount = getTotalItems()
   const headerIcons = {
     cart: '/images/header/icon-cart.svg',
+    burger: '/images/header/burger.svg',
+    logo: '/images/header/logo.svg',
   }
+
+const pathname = usePathname()
+const CompanyTag = pathname === '/' ? 'h1' : 'span'
 
   return (
     <>
-      <header className="relative z-50 shrink-0 bg-[#3D8C13]">
+      <header className="fixed w-full z-50 shrink-0 bg-primary rounded-b-2xl">
         <div className="container">
-          <div className="flex h-[76px] items-center justify-between gap-4 md:h-[84px] md:gap-6">
-            <Link href="/" className="shrink-0 text-[30px] font-normal leading-none text-[#FFFFFF] md:text-[38px]">
-              Коровушкино
+          <div className="flex h-[80px] items-center justify-between gap-4 md:h-[84px] md:gap-6">
+            <div className="contents lg:flex lg:gap-[8px] lg:items-center">
+            <Link href="/">
+              <Image src={headerIcons.logo} alt="Логотип Коровушкино" width={64} height={80}></Image>
             </Link>
+            
+            <Link href="/" className="shrink-0 text-[28px] font-bold leading-none tracking-[-0.03rem] text-[#FFFFFF] lg:mt-[12px]">
+              <div className="flex flex-col align-end gap-0">
+                <CompanyTag>Коровушкино</CompanyTag>
+                <span className='font-light text-[14px] text-right'>cемейная ферма</span>
+              </div>
+            </Link>
+            </div>
 
             <Navigation />
 
             <div className="flex items-center gap-3">
-              <div className="hidden items-center gap-3 lg:flex">
+              <div className="hidden items-center gap-0 lg:flex">
                 <Link
                   href="/cart"
-                  className="relative flex h-10 w-10 items-center justify-center rounded-md bg-white text-[#1f1f1f] transition-opacity hover:opacity-90"
+                  className="group relative flex h-12 w-12 items-center justify-center hover:bg-white/10 rounded-full"
                   aria-label={`Корзина${cartCount > 0 ? `, ${cartCount} поз.` : ''}`}
                 >
-                  <Image src={headerIcons.cart} alt="" width={22} height={22} />
+                  <Image src={headerIcons.cart} alt="" width={28} height={28} className="group-hover:scale-105 transition-transform" />
                   {cartCount > 0 ? (
-                    <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#3D8C13] px-0.5 text-[10px] font-bold leading-none text-white ring-2 ring-[#3D8C13]">
+                    <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-orange-500)] px-0.5 pb-0.5 text-[14px] font-bold leading-none text-white">
                       {cartCount > 99 ? '99' : cartCount}
                     </span>
                   ) : null}
                 </Link>
-                <FavoritesEntryButton className="relative flex h-10 w-10 items-center justify-center rounded-md bg-white transition-opacity hover:opacity-90" />
-                <AccountEntryButton className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white text-[#1f1f1f] transition-opacity hover:opacity-90" />
+                <FavoritesEntryButton className="group relative flex h-12 w-12 items-center justify-center hover:bg-white/10 rounded-full" />
+                <AccountEntryButton className="group flex h-12 w-12 items-center justify-center hover:bg-white/10 rounded-full" />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="flex h-10 w-10 items-center justify-center text-[#FFFFFF] hover:text-[#FFFFFF] lg:hidden"
+                className="flex w-[64px] items-center justify-center text-[#FFFFFF] hover:text-[#FFFFFF] lg:hidden"
                 aria-label="Открыть меню"
               >
-                <svg
-                  width="48"
-                  height="48"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                >
-                  <path
-                    d="M12 16L36 16"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12 24L36 24"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12 32L36 32"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <Image src={headerIcons.burger} alt="Открыть меню" width={24} height={24} />
               </button>
             </div>
           </div>

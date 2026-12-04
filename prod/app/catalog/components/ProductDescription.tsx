@@ -5,7 +5,7 @@ import type { DescriptionBlock } from '@/lib/api/productsData'
 export function ProductDescription({ description, blocks }: { description: string; blocks?: DescriptionBlock[] }) {
   if (blocks && blocks.length > 0) {
     return (
-      <div className="mt-4 space-y-3 text-sm leading-relaxed text-black sm:text-[15px]">
+      <div className="mt-4 space-y-3 typography-body font-normal text-brand leading-relaxed">
         {blocks.map((block, index) => {
           const text = block.text.trim()
           if (!text) return null
@@ -30,5 +30,5 @@ export function ProductDescription({ description, blocks }: { description: strin
   }
 
   if (!description.trim()) return null
-  return <p className="mt-4 text-sm leading-relaxed text-black sm:text-[15px]">{description}</p>
+  return <p className="mt-4 typography-body text-brand font-normal leading-relaxed">{description}</p>
 }

@@ -12,7 +12,27 @@ const config: Config = {
     container: false,
   },
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['var(--font-alegreya-sans)', 'sans-serif'],
+      },
+      fontWeight: {
+        semibold: '700',
+        extralight: '100',
+      },
+      colors: {
+        primary: 'var(--color-primary)',
+        'primary-hover': 'var(--color-primary-hover)',
+        white: 'rgb(var(--color-white-rgb) / <alpha-value>)',
+        background: 'var(--color-background)',
+      },
+      textColor: {
+        brand: 'var(--color-text-primary)',
+        secondary: 'var(--color-text-secondary)',
+        invert: 'var(--color-text-invert)',
+        highlight: 'var(--color-text-highlight)',
+      },
+    },
   },
   plugins: [
     function ({ addComponents }: { addComponents: (c: Record<string, Record<string, string>>) => void }) {

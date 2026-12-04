@@ -42,7 +42,7 @@ export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }
           if (items.length === 0) return null
           return (
             <div key={section.id} className="mb-5">
-              <p className="mb-2 px-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/35">
+              <p className="mb-2 px-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/50">
                 {section.label}
               </p>
               <ul className="space-y-1">
@@ -56,7 +56,7 @@ export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }
                         className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                           active
                             ? 'bg-[#3D8C13] font-medium text-white'
-                            : 'text-white/75 hover:bg-white/8 hover:text-white'
+                            : 'text-white/50 hover:bg-white/8 hover:text-white'
                         }`}
                         aria-current={active ? 'page' : undefined}
                       >
