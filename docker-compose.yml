@@ -40,6 +40,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      no_cache: true
+      args:
+        # BUILD_DATABASE_URL must be reachable from Docker during image build.
+        # On Docker Desktop the host database is available via host.docker.internal.
+        DATABASE_URL: ${BUILD_DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@host.docker.internal:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-korovushkino}}
+        DB_SSL_INSECURE: ${DB_SSL_INSECURE:-false}
     restart: unless-stopped
     ports:
       - "${APP_PORT:-4000}:4000"
