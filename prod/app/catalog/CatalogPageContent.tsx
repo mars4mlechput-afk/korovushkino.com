@@ -95,17 +95,17 @@ export default function CatalogPageContent({ allProducts }: { allProducts: Produ
           </ol>
         </nav>
 
-        <h1 className="mb-4 text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]">
+        <h1 className="mb-4 typography-h2 text-brand font-normal text-[#1F1F1F]">
           {categoryTitle}
         </h1>
 
         <div className="mb-8 flex flex-wrap gap-2">
           <Link
             href="/catalog"
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-2 typography-body font-medium transition-colors ${
               !activeSlug
-                ? 'border-[#3D8C13] bg-[#3D8C13] text-white'
-                : 'border-[#E5DECF] bg-white text-[#232326] hover:border-[#3D8C13]'
+                ? 'bg-primary text-white border border-primary'
+                : 'bg-white text-brand border border-[var(--color-beige-300)] hover:bg-[var(--color-beige-200)]'
             }`}
           >
             Все
@@ -114,10 +114,10 @@ export default function CatalogPageContent({ allProducts }: { allProducts: Produ
             <Link
               key={slug}
               href={`/catalog?category=${slug}`}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full px-4 py-2 typography-body font-medium transition-colors ${
                 activeSlug === slug
-                  ? 'border-[#3D8C13] bg-[#3D8C13] text-white'
-                  : 'border-[#E5DECF] bg-white text-[#232326] hover:border-[#3D8C13]'
+                  ? 'bg-primary text-white border border-primary'
+                  : 'bg-white text-brand border border-[var(--color-beige-300)] hover:bg-[var(--color-beige-200)]'
               }`}
             >
               {label}
@@ -128,15 +128,16 @@ export default function CatalogPageContent({ allProducts }: { allProducts: Produ
         {loading ? (
           <CatalogGridSkeleton count={6} />
         ) : filteredProducts.length === 0 ? (
-          <p className="text-sm text-[#232326]/75 sm:text-[15px]">В этой категории пока нет позиций.</p>
+          <p className="typography-body text-brand/75">В этой категории пока нет позиций.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 lg:gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => (
               <CatalogGridCard
                 key={product.id}
                 product={product}
                 onOpen={setPreviewProduct}
                 rating={ratingsByProductId.get(product.id)?.rating ?? 0}
+                reviewCount={ratingsByProductId.get(product.id)?.count ?? 0}
               />
             ))}
           </div>

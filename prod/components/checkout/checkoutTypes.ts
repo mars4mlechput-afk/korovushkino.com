@@ -19,7 +19,7 @@ export type PaymentMethodId = 'cash' | 'card' | 'transfer'
 
 export type CheckoutContact = {
   fullName: string
-  email: string
+  phone: string
 }
 
 export const EMPTY_ADDRESS: DeliveryAddress = {

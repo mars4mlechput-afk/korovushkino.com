@@ -13,6 +13,7 @@ import { formatStarString } from '@/lib/reviewRating'
 import { getProductRatingStats, getReviewsForProduct } from '@/lib/productReviews'
 import { mergePublishedReviews } from '@/lib/reviewsDisplay'
 import { fetchPublishedReviews, type UserReview } from '@/lib/userReviewsStore'
+import RatingStars from '@/components/ui/RatingStars'
 
 const PLACEHOLDER = '/images/home/hero-bg.png'
 
@@ -60,10 +61,10 @@ export default function ProductReviewsPageContent({ product }: { product: Produc
   const categoryLabel = CATEGORY_LABELS[product.categorySlug]
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <div className="h-1 w-full bg-[#3D8C13]" aria-hidden />
 
-      <section className="border-b border-[#E5DECF] py-6 sm:py-8">
+      <section className="pt-16 pb-8">
         <div className="container">
           <nav className="mb-4 text-sm text-[#232326]/55 sm:text-[15px]" aria-label="Навигация">
             <ol className="flex flex-wrap items-center gap-2">
@@ -103,59 +104,60 @@ export default function ProductReviewsPageContent({ product }: { product: Produc
             </ol>
           </nav>
 
-          <h1 className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]">
+          <h1 className="typography-h2 font-medium text-brand">
             Отзывы: {product.name}
           </h1>
         </div>
       </section>
 
-      <section className="py-8 sm:py-10 lg:py-12">
+      <section className="pb-16">
         <div className="container">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="min-w-0 space-y-5 lg:col-span-8">
               {productReviews.length === 0 ? (
-                <p className="rounded-xl border border-[#D2B48C] bg-[#FFF8E7] p-6 text-sm text-[#707070] sm:text-[15px]">
+                <p className="p-6 typography-body font-medium text-brand bg-[var(--color-beige-200)] rounded-xl">
                   Пока нет опубликованных отзывов об этом товаре.
                 </p>
               ) : (
                 productReviews.map((review) => (
                   <article
                     key={review.id}
-                    className="rounded-xl border border-[#D2B48C] bg-[#FFF8E7] p-5 sm:p-6"
+                    className="rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start gap-3">
-                      <ReviewAccountAvatar size="md" />
+                      {/*<ReviewAccountAvatar size="md" />*/}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="text-base font-medium text-black">{review.authorName}</span>
-                          <time className="text-sm text-[#232326]/70" dateTime={review.date}>
+                          <span className="typography-body-large font-semibold text-brand">{review.authorName}</span>
+                          <time className="typography-body font-normal text-brand" dateTime={review.date}>
                             {review.date}
                           </time>
                         </div>
                         <div className="mt-2">
-                          <StarsFilled count={review.rating} suffix={review.id} />
+                          <RatingStars rating={review.rating} />
+                          {/*<StarsFilled count={review.rating} suffix={review.id} />*/}
                         </div>
                       </div>
                     </div>
 
-                    <p className="mt-4 text-sm leading-relaxed text-black sm:text-[15px]">{review.text}</p>
+                    <p className="mt-4 typography-body font-normal text-brand italic">{review.text}</p>
 
                     {review.replyText ? (
-                      <div className="ml-8 mt-5 rounded-lg border border-[#D2B48C]/80 bg-[#FFF6E7] p-4 sm:ml-12 sm:p-5 lg:ml-14">
+                      <div className="ml-8 mt-5 rounded-lg border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] p-4 sm:ml-12 sm:p-5 lg:ml-14">
                         <div className="flex flex-wrap items-start gap-3">
                           <ReviewAccountAvatar size="sm" />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <span className="text-sm font-medium text-black">
+                              <span className="typography-body font-medium text-brand">
                                 {homeContent.reviews.replyAuthorLabel}
                               </span>
                               {review.replyDate ? (
-                                <time className="text-sm text-[#232326]/70" dateTime={review.replyDate}>
+                                <time className="text-sm font-normal text-brand" dateTime={review.replyDate}>
                                   {review.replyDate}
                                 </time>
                               ) : null}
                             </div>
-                            <p className="mt-2 text-sm leading-relaxed text-black sm:text-[15px]">
+                            <p className="mt-2 typography-body font-normal text-brand">
                               {review.replyText}
                             </p>
                           </div>
@@ -169,7 +171,7 @@ export default function ProductReviewsPageContent({ product }: { product: Produc
 
             <aside className="lg:col-span-4">
               <div className="lg:sticky lg:top-28">
-                <div className="overflow-hidden rounded-xl border border-[#D2B48C] bg-[#FFF8E7] p-5 sm:p-6">
+                <div className="overflow-hidden rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-200)] p-5">
                   <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#F5F0E8]">
                     <Image
                       src={mainImage}
@@ -179,28 +181,23 @@ export default function ProductReviewsPageContent({ product }: { product: Produc
                       sizes="(max-width: 1024px) 100vw, 320px"
                     />
                   </div>
-                  <h2 className="mt-5 text-xl font-bold leading-tight text-black sm:text-2xl">{product.name}</h2>
+                  <h2 className="mt-5 typography-h3 font-semibold text-brand">{product.name}</h2>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="text-base text-black">
+                    <span className="typography-body font-normal text-brand">
                       {rating > 0 ? `Рейтинг ${rating}` : 'Нет оценок'}
                     </span>
                     {rating > 0 ? (
                       <span className="text-2xl leading-none text-[#C88C39]" aria-hidden>
-                        {formatStarString(rating)}
+                        {/*{formatStarString(rating)}*/}
+                        <RatingStars rating={rating} />
                       </span>
                     ) : null}
                   </div>
                   <Link
                     href={productPublicPath(product)}
-                    className="mt-6 inline-block text-sm font-medium text-[#3D8C13] underline-offset-2 hover:underline"
+                    className="mt-6 inline-block typography-body font-medium text-primary underline-offset-2 hover:underline"
                   >
                     ← К товару
-                  </Link>
-                  <Link
-                    href={productReviewsHref(product)}
-                    className="mt-3 block text-sm text-[#707070] hover:text-[#3D8C13]"
-                  >
-                    Все отзывы о товаре
                   </Link>
                 </div>
               </div>

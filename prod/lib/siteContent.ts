@@ -93,14 +93,6 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
 
 const STORAGE_KEY = 'korovushkino_site_content'
 
-function normalizeSocialHref(id: string, href: string): string {
-  const defaultLink = DEFAULT_SITE_CONTENT.footer.socialLinks.find((link) => link.id === id)
-  if (!defaultLink) return href
-  if (id === 'telegram' && /t\.me\//i.test(href)) return defaultLink.href
-  if (id === 'whatsapp' && /wa\.me\//i.test(href)) return defaultLink.href
-  return href
-}
-
 function mergeSocialLinks(stored?: SocialLink[]): SocialLink[] {
   const defaults = DEFAULT_SITE_CONTENT.footer.socialLinks
   if (!stored?.length) return defaults
@@ -110,7 +102,6 @@ function mergeSocialLinks(stored?: SocialLink[]): SocialLink[] {
     return {
       ...defaultLink,
       ...storedLink,
-      href: normalizeSocialHref(defaultLink.id, storedLink.href),
     }
   })
 }

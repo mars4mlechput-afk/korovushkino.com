@@ -12,7 +12,7 @@ import {
 type CheckoutContactSectionProps = {
   value: CheckoutContact
   onChange: (value: CheckoutContact) => void
-  invalidFields?: { fullName?: boolean; email?: boolean }
+  invalidFields?: { fullName?: boolean; phone?: boolean }
 }
 
 export default function CheckoutContactSection({
@@ -20,7 +20,7 @@ export default function CheckoutContactSection({
   onChange,
   invalidFields,
 }: CheckoutContactSectionProps) {
-  const hasError = Boolean(invalidFields?.fullName || invalidFields?.email)
+  const hasError = Boolean(invalidFields?.fullName || invalidFields?.phone)
 
   return (
     <section className={hasError ? checkoutSectionErrorClass : checkoutSectionClass}>
@@ -39,14 +39,22 @@ export default function CheckoutContactSection({
           />
         </label>
         <label className="block">
-          <span className="sr-only">E-mail</span>
+          <span className="sr-only">Телефон</span>
           <input
-            type="email"
-            value={value.email}
-            onChange={(event) => onChange({ ...value, email: event.target.value })}
-            placeholder="E-mail"
-            className={invalidFields?.email ? checkoutInputErrorClass : checkoutInputClass}
-            autoComplete="email"
+            type="tel"
+            value={value.phone}
+            onChange={(event) => onChange({ ...value, phone: event.target.value })}
+            placeholder="+7 (___) ___-__-__"
+            className={invalidFields?.phone ? checkoutInputErrorClass : checkoutInputClass}
+            pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+            autoComplete="tel"
+            inputMode="tel"
+            required
+            aria-required="true"
+            aria-invalid={invalidFields?.phone ? 'true' : 'false'}
+            aria-describedby={invalidFields?.phone ? 'checkout-contact-phone-error' : undefined}
+            aria-label="Телефон"
+            aria-placeholder="+7 (XXX) XXX-XX-XX"
           />
         </label>
       </div>

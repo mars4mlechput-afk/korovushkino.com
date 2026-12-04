@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import type { CartItem } from '@/contexts/CartContext'
-import { checkoutSectionClass, checkoutSectionDividerClass, checkoutSectionTitleClass } from '@/components/checkout/checkoutStyles'
+import { checkoutSectionClass, checkoutSectionTitleClass } from '@/components/checkout/checkoutStyles'
 import { ChevronIcon, TrashIcon } from '@/components/checkout/CheckoutIcons'
 
 type CheckoutCartSectionProps = {
@@ -31,64 +31,77 @@ export default function CheckoutCartSection({
         aria-expanded={open}
       >
         <h2 className={checkoutSectionTitleClass}>Корзина ({count})</h2>
-        <span className="text-[#232326]/70">
+        <span className="typography-body-large font-normal text-brand">
           <ChevronIcon open={open} />
         </span>
       </button>
 
       {open ? (
-        <ul className={`mt-4 space-y-4 border-t ${checkoutSectionDividerClass} pt-4`}>
+        <ul className="mt-4 space-y-4 sm:space-y-5">
           {items.map((item) => (
-            <li key={item.id} className="flex items-start gap-3 sm:gap-4">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#C88C39]/60 bg-white sm:h-[72px] sm:w-[72px]">
+            <li
+              key={item.id}
+              className="relative flex items-start gap-6 rounded-xl bg-[var(--color-beige-200)]"
+            >
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg">
                 <Image
                   src={item.image}
                   alt={item.name}
                   fill
                   className="object-cover"
-                  sizes="72px"
+                  sizes="112px"
                 />
               </div>
 
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-[#1F1F1F] sm:text-[15px]">{item.name}</p>
-                <p className="mt-1 text-sm text-[#232326]/75">
+              <div className="flex min-w-0 flex-1 flex-col">
+                <p className="pr-3 typography-body-large text-brand">{item.name}</p>
+                <p className="mt-1 typography-body font-normal text-secondary">
                   {item.price.toLocaleString('ru-RU')} ₽/кг
                 </p>
-              </div>
 
-              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                <div className="inline-flex items-center rounded-lg border border-[#C88C39]/60 bg-white">
-                  <button
-                    type="button"
-                    onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                    className="flex h-9 w-9 items-center justify-center text-[#232326] transition-colors hover:bg-[#FFF6E7]"
-                    aria-label="Уменьшить количество"
-                  >
-                    −
-                  </button>
-                  <span className="min-w-[2rem] text-center text-sm font-medium text-[#1F1F1F]">
-                    {item.quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                    className="flex h-9 w-9 items-center justify-center text-[#232326] transition-colors hover:bg-[#FFF6E7]"
-                    aria-label="Увеличить количество"
-                  >
-                    +
-                  </button>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center gap-1 rounded-[50px] border border-[#E5DECF] bg-[#fdfbf6] p-1">
+                    <button
+                      type="button"
+                      onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-brand transition-colors hover:bg-[var(--color-beige-300)]"
+                      aria-label="Уменьшить количество"
+                    >
+                      <span className="typography-body-large leading-none">−</span>
+                    </button>
+                    <span className="typography-body-large text-brand">{item.quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-brand transition-colors hover:bg-[var(--color-beige-300)]"
+                      aria-label="Увеличить количество"
+                    >
+                      <span className="typography-body-large leading-none">+</span>
+                    </button>
+                  </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => onRemove(item.id)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#232326]/55 transition-colors hover:bg-white hover:text-[#3D8C13]"
-                  aria-label="Удалить товар"
-                >
-                  <TrashIcon />
-                </button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => onRemove(item.id)}
+                className="absolute right-0 top-0 shrink-0 typography-body leading-none font-medium text-brand underline-offset-2 pt-1 h-10 w-10 flex items-center justify-center rounded-md hover:bg-[var(--color-beige-300)]"
+                aria-label="Удалить товар"
+              >
+                ✕
+              </button>
+              {/*
+              <button
+                type="button"
+                onClick={() => onRemove(item.id)}
+                className="absolute right-2 top-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-md pt-1 typography-body font-medium leading-none text-brand underline-offset-2 hover:bg-[var(--color-beige-300)] md:right-4 md:top-4"
+                aria-label="Удалить товар"
+              >
+                
+                <TrashIcon />
+                
+              </button>
+              */}
             </li>
           ))}
         </ul>

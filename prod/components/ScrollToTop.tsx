@@ -25,7 +25,7 @@ export default function ScrollToTop() {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#3D8C13] text-white shadow-lg transition-colors hover:bg-[#367c11]"
+        className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-brown-300)] text-white shadow-lg transition-colors hover:bg-primary"
         aria-label="Наверх"
       >
         <svg

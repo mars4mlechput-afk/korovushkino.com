@@ -52,7 +52,7 @@ export default function CheckoutPaymentSection({
 
       {!editing && method ? (
         <div className={`mt-4 flex items-center justify-between gap-3 border-t ${checkoutSectionDividerClass} pt-4`}>
-          <p className="text-sm text-[#1F1F1F] sm:text-[15px]">{summary}</p>
+          <p className="typography-body font-normal text-brand">{summary}</p>
           <button
             type="button"
             onClick={onStartEdit}

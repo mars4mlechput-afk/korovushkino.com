@@ -1,0 +1,30 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# System files
+**/.DS_Store
+
+# Dependencies
+**/node_modules
+
+# Build artifacts
+**/.next
+**/out
+**/coverage
+**/*.tsbuildinfo
+
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+**/*.log
+
+# Temporary files
+**/*.tmp

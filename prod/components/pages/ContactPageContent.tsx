@@ -22,7 +22,7 @@ function SocialIcon({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#4A4A4A] text-white transition-colors hover:bg-[#3d3d3d] sm:h-11 sm:w-11"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-brown-300)] text-white transition-colors hover:bg-[#3d3d3d]"
     >
       {children}
     </a>
@@ -59,86 +59,79 @@ export default function ContactPageContent() {
   const socialLinks = siteContent.footer.socialLinks.filter((link) => link.enabled)
 
   return (
-    <div className="min-h-screen bg-[#fdfbf6]">
-      <section className="border-b border-[#E5DECF] pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-14 lg:pt-12">
-        <div className="container">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+    <div className="min-h-screen bg-background">
+      <section className="py-16">
+        <div className="container max-w-[680px]">
+          <div className="flex flex-col gap-8">
             <div>
               <TaggedHeading
                 tag={resolveHeadingTag(contact.pageTitleTag, 'h1')}
-                className="mb-6 text-[28px] font-normal leading-tight text-[#1F1F1F] sm:mb-8 sm:text-[32px] lg:text-[36px]"
+                className="mb-6 typography-h2 font-medium text-brand"
               >
                 {contact.pageTitle}
               </TaggedHeading>
-
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6 lg:gap-8">
-                <div>
-                  <TaggedHeading
-                    tag={resolveHeadingTag(contact.supportTitleTag, 'h2')}
-                    className="mb-3 text-base font-semibold text-[#1F1F1F] sm:text-lg"
-                  >
-                    {contact.supportTitle}
-                  </TaggedHeading>
-                  <div className="flex flex-col gap-2.5">
-                    <a
-                      href={contact.phoneHref}
-                      className="rounded-lg border border-[#C88C39] bg-[#FFF6E7] px-4 py-2.5 text-center text-sm font-medium text-[#232326] transition-colors hover:border-[#3D8C13] sm:text-[15px]"
+              <div className="flex md:flex-row flex-col md:gap-8 gap-0 justify-center items-center bg-[color:var(--color-beige-200)] border border-[var(--color-beige-300)] rounded-3xl">
+                <div className="flex flex-col gap-8 flex-1 p-8">
+                  <div>
+                    <TaggedHeading
+                      tag={resolveHeadingTag(contact.supportTitleTag, 'h2')}
+                      className="mb-3 typography-body font-semibold text-brand mb-4"
                     >
-                      {contact.phoneDisplay}
-                    </a>
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="rounded-lg border border-[#C88C39] bg-[#FFF6E7] px-4 py-2.5 text-center text-sm font-medium text-[#232326] transition-colors hover:border-[#3D8C13] sm:text-[15px]"
-                    >
-                      {contact.email}
-                    </a>
+                      {contact.supportTitle}:
+                    </TaggedHeading>
+                    <div className="flex flex-col gap-2.5">
+                      <a
+                        href={contact.phoneHref}
+                        className="bg-primary border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg hover:text-primary"
+                      >
+                        {contact.phoneDisplay}
+                      </a>
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="bg-primary border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg hover:text-primary"
+                      >
+                        {contact.email}
+                      </a>
+                    </div>
                   </div>
                 </div>
-
-                <div>
-                  <TaggedHeading
-                    tag={resolveHeadingTag(contact.socialTitleTag, 'h2')}
-                    className="mb-3 text-base font-semibold text-[#1F1F1F] sm:text-lg"
-                  >
-                    {contact.socialTitle}
-                  </TaggedHeading>
-                  <div className="flex flex-wrap gap-2.5">
-                    {socialLinks.map((link) => (
-                      <SocialIcon key={link.id} href={link.href} label={link.label}>
-                        {SOCIAL_ICONS[link.id] ?? (
-                          <span className="text-xs font-medium">{link.label.slice(0, 1)}</span>
-                        )}
-                      </SocialIcon>
-                    ))}
-                  </div>
-                </div>
+                <Image
+                  src={'/images/logo-outline.svg'}
+                  alt={contact.sideImageAlt}
+                  width={320}
+                  height={320}
+                  className="md:flex-1 pt-4 h-auto max-h-[320px]"
+                />
               </div>
-
-              <div className="mt-8 sm:mt-10">
+              <div className="py-20 w-full flex flex-col gap-2 justify-center items-center">
                 <TaggedHeading
-                  tag={resolveHeadingTag(contact.legalTitleTag, 'h2')}
-                  className="mb-3 text-base font-semibold text-[#1F1F1F] sm:text-lg"
+                  tag={resolveHeadingTag(contact.socialTitleTag, 'h2')}
+                  className="mb-3 typography-h3 font-semibold text-brand"
                 >
-                  {contact.legalTitle}
+                  {contact.socialTitle}
                 </TaggedHeading>
-                <div className="max-w-xl space-y-1 text-sm leading-relaxed text-[#232326]/75 sm:text-[15px]">
-                  {contact.legalLines.map((line) => (
-                    <p key={line}>{line}</p>
+                <div className="flex flex-wrap gap-2.5">
+                  {socialLinks.map((link) => (
+                    <SocialIcon key={link.id} href={link.href} label={link.label}>
+                      {SOCIAL_ICONS[link.id] ?? (
+                        <span className="text-xs font-medium">{link.label.slice(0, 1)}</span>
+                      )}
+                    </SocialIcon>
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="mx-auto flex w-full max-w-[min(100%,380px)] justify-center lg:mx-0 lg:max-w-none lg:justify-end">
-              <div className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-full border border-[#E5DECF] bg-[#3D8C13] shadow-md sm:max-w-[360px] lg:max-w-[min(100%,420px)]">
-                <Image
-                  src={contact.sideImage}
-                  alt={contact.sideImageAlt}
-                  fill
-                  className="object-contain p-[10%]"
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  priority
-                />
+              <div className="bg-[var(--color-beige-200)] border border-[var(--color-beige-300)] rounded-lg p-8">
+                <TaggedHeading
+                  tag={resolveHeadingTag(contact.legalTitleTag, 'h2')}
+                  className="mb-3 typography-body-large font-semibold text-brand text-center"
+                >
+                  {contact.legalTitle}
+                </TaggedHeading>
+                <div className="max-w-xl space-y-1 typography-body font-normal text-brand leading-relaxed">
+                  {contact.legalLines.map((line) => (
+                    <p key={line} className="border-b border-[var(--color-beige-300)] py-3 last:border-b-0">{line}</p>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

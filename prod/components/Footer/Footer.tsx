@@ -48,20 +48,20 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="overflow-x-hidden bg-white">
+      <footer className="overflow-x-hidden bg-[var(--color-beige-200)] rounded-[32px]">
         <div className="relative">
           <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 pb-14 pt-12 sm:pb-16 sm:pt-14 lg:flex-row lg:items-stretch lg:gap-8 lg:pb-20 lg:pt-14">
             <div className="min-w-0 flex-1 lg:max-w-[min(100%,58%)] lg:pr-4">
               <div className="max-w-2xl">
                 <TaggedHeading
                   tag={resolveHeadingTag(footer.newsletterTitleTag, 'h2')}
-                  className="text-lg font-bold text-[#1F1F1F] sm:text-xl"
+                  className="text-lg font-bold text-brand sm:text-xl"
                 >
                   {footer.newsletterTitle}
                 </TaggedHeading>
                 <TaggedHeading
                   tag={resolveHeadingTag(footer.newsletterTextTag, 'p')}
-                  className="mt-2 text-sm font-normal leading-relaxed text-[#232326]/70 sm:text-[15px]"
+                  className="mt-2 text-sm font-normal leading-relaxed text-brand sm:text-[15px]"
                 >
                   {footer.newsletterText}
                 </TaggedHeading>
@@ -69,17 +69,17 @@ export default function Footer() {
                   <label htmlFor="footer-email" className="sr-only">
                     Электронная почта
                   </label>
-                  <div className="flex min-h-[52px] w-full max-w-xl overflow-hidden rounded-full border border-[#E5DECF] bg-white transition-[box-shadow] focus-within:border-[#438E1B] focus-within:ring-2 focus-within:ring-[#438E1B]/25 sm:min-h-[56px]">
+                  <div className="flex min-h-[52px] w-full max-w-xl overflow-hidden rounded-full border border-primary bg-white transition-[box-shadow] sm:min-h-[56px]">
                     <input
                       id="footer-email"
                       type="email"
                       name="email"
                       placeholder="@mail.ru"
-                      className="min-w-0 flex-1 border-0 bg-transparent px-5 py-3 text-[#232326] outline-none placeholder:text-[#232326]/40 sm:px-6 sm:text-[15px]"
+                      className="min-w-0 flex-1 border-0 bg-transparent px-5 py-3 text-brand outline-none placeholder:text-[#232326]/40 sm:px-6 sm:text-[15px]"
                     />
                     <button
                       type="submit"
-                      className="shrink-0 bg-[#438E1B] px-5 text-sm font-medium text-white transition-colors hover:bg-[#3a7a17] sm:px-8 sm:text-base"
+                      className="shrink-0 bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover sm:px-8 sm:text-base"
                     >
                       Подписаться
                     </button>
@@ -91,8 +91,8 @@ export default function Footer() {
 
               <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#E5DECF]">
                 <nav className="border-b border-[#E5DECF] py-8 sm:border-b-0 sm:py-0 sm:pr-6">
-                  <h3 className="mb-3 text-base font-bold text-[#1F1F1F]">Для клиентов</h3>
-                  <ul className="space-y-2 text-sm text-[#232326]/75">
+                  <h3 className="mb-3 text-base font-bold text-brand">Для клиентов</h3>
+                  <ul className="space-y-2 text-sm text-brand">
                     <li>
                       <Link href="/account/favorites" className="transition-colors hover:text-[#232326]">
                         Избранное
@@ -124,8 +124,8 @@ export default function Footer() {
                   </ul>
                 </nav>
                 <nav className="border-b border-[#E5DECF] py-8 sm:border-b-0 sm:px-6 sm:py-0">
-                  <h3 className="mb-3 text-base font-bold text-[#1F1F1F]">О компании</h3>
-                  <ul className="space-y-2 text-sm text-[#232326]/75">
+                  <h3 className="mb-3 text-base font-bold text-brand">О компании</h3>
+                  <ul className="space-y-2 text-sm text-brand">
                     <li>
                       <Link href="/contact" className="transition-colors hover:text-[#232326]">
                         Контакты
@@ -139,8 +139,8 @@ export default function Footer() {
                   </ul>
                 </nav>
                 <div className="py-8 sm:py-0 sm:pl-6">
-                  <h3 className="mb-3 text-base font-bold text-[#1F1F1F]">Контакты</h3>
-                  <p className="text-sm text-[#232326]/75">
+                  <h3 className="mb-3 text-base font-bold text-brand">Контакты</h3>
+                  <p className="text-sm text-brand">
                     <a
                       href={`mailto:${footer.email}`}
                       className="block transition-colors hover:text-[#232326]"
@@ -159,13 +159,13 @@ export default function Footer() {
               <div className="flex h-full min-h-[240px] flex-col justify-center rounded-2xl border border-[#E5DECF] bg-[#FFF8ED] p-6 sm:min-h-[280px] sm:p-8 lg:py-10">
                 <TaggedHeading
                   tag={resolveHeadingTag(footer.brandTitleTag, 'h3')}
-                  className="text-2xl font-bold leading-tight text-[#1F1F1F] sm:text-3xl"
+                  className="text-2xl font-bold leading-tight text-brand sm:text-3xl"
                 >
                   {footer.brandTitle}
                 </TaggedHeading>
                 <TaggedHeading
                   tag={resolveHeadingTag(footer.brandDescriptionTag, 'p')}
-                  className="mt-4 text-sm font-normal leading-relaxed text-[#232326] sm:text-base"
+                  className="mt-4 text-sm font-normal leading-relaxed text-brand sm:text-base"
                 >
                   {footer.brandDescription}
                 </TaggedHeading>

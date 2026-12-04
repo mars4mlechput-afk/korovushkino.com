@@ -35,6 +35,8 @@ export interface ProductData {
   /** Структурированное описание с заголовками h2/h3 */
   descriptionBlocks?: DescriptionBlock[]
   briefDescription?: string
+  /** Необязательный многострочный блок «Дополнительная информация» на странице товара. */
+  extraInfo?: string
   /** Текст на карточке в каталоге (2 строки с обрезкой); если нет — показывается `description`. */
   catalogCardTeaser?: string
   /** КБЖУ на 100 г и ккал — блок «Пищевая ценность» в поп-апе товара */
@@ -57,6 +59,15 @@ export interface ProductData {
     title?: string
     description?: string
     keywords?: string
+  }
+  openGraph?: {
+    title?: string
+    description?: string
+    image?: string
+    imageAlt?: string
+    imageWidth?: number
+    imageHeight?: number
+    imageType?: string
   }
   advantages?: string[]
   parametersTable?: {

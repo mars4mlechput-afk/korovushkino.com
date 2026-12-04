@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
+import { Suspense } from 'react' 
 import { getCatalogProducts } from '@/lib/api/productsData'
 import CatalogPageContent from './CatalogPageContent'
 import CatalogGridSkeleton from './components/CatalogGridSkeleton'
@@ -29,8 +29,8 @@ export default function CatalogPage() {
   const allProducts = getCatalogProducts()
 
   return (
-    <div className="min-h-screen bg-[#fdfbf6]">
-      <div className="h-1 w-full bg-[#3D8C13]" aria-hidden />
+    <div className="min-h-screen bg-background">
+      <div className="h-1 w-full bg-background" aria-hidden />
       <Suspense fallback={<CatalogFallback />}>
         <CatalogPageContent allProducts={allProducts} />
       </Suspense>

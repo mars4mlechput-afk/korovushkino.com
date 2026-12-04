@@ -29,20 +29,44 @@ import { getSeoSettings, saveSeoSettings } from "./seoStore.js";
 
 const router = express.Router();
 
-router.post("/orders", async (req, res) => {
-  const order = req.body;
-  if (!order || !order.email || !order.name) {
-    return res.status(400).json({ error: "Некорректные данные заказа" });
-  }
+router.post(
+  "/orders",
+  (req, res, next) => {
+    if (req.headers.authorization) {
+      return authMiddleware(req, res, next);
+    }
+    return next();
+  },
+  async (req, res) => {
+    const order = req.body;
+    const name = String(order?.name || "").trim();
+    const phone = String(order?.phone || "").trim();
 
-  try {
-    const saved = await appendOrder(order);
-    return res.json({ ok: true, order: saved });
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "Не удалось сохранить заказ" });
+    if (!name || !phone) {
+      return res.status(400).json({
+        error: "Некорректные данные заказа",
+      });
+    }
+
+    const email = req.user?.email || req.user?.login || null;
+
+    try {
+      const saved = await appendOrder({
+        ...order,
+        name,
+        phone,
+        email,
+      });
+
+      return res.json({ ok: true, order: saved });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({
+        error: "Не удалось сохранить заказ",
+      });
+    }
   }
-});
+);
 
 router.post("/newsletter", async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();

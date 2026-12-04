@@ -29,7 +29,7 @@ function toOrderRow(order: StoredOrder): LeadRow {
     id: order.id,
     date: order.date,
     name: order.name,
-    email: order.email,
+    phone: order.phone,
     total: typeof order.total === 'number' ? `${order.total.toLocaleString('ru-RU')} ₽` : '—',
     delivery:
       typeof order.deliveryCost === 'number' ? `${order.deliveryCost.toLocaleString('ru-RU')} ₽` : '—',
@@ -46,7 +46,7 @@ function toContactRow(contact: StoredContactLead): LeadRow {
     date: contact.date,
     name: contact.name,
     phone: contact.phone,
-    email: contact.email,
+    //: contact.email,
     message: contact.message,
     source: contact.source,
     status: contact.status,

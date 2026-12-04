@@ -1,3 +1,24 @@
+import { imageSize } from "image-size";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const PUBLIC_DIRS = [
+  path.resolve(__dirname, "../public"),
+  path.resolve(__dirname, "../../prod/public"),
+];
+
+const IMAGE_MIME_TYPES = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  gif: "image/gif",
+  avif: "image/avif",
+};
+
 export const CATEGORY_LABELS = {
   dairy: "Молочная продукция",
   meat: "Мясо",
@@ -33,6 +54,50 @@ export function slugifyId(value) {
     .replace(/[^a-z0-9-]/g, "")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+function getImageMetadata(src) {
+  const value = String(src || "").trim();
+
+  try {
+    let buffer;
+
+    if (value.startsWith("data:image/")) {
+      const match = value.match(
+        /^data:(image\/[^;]+);base64,(.+)$/
+      );
+
+      if (!match) return {};
+
+      buffer = Buffer.from(match[2], "base64");
+    } else if (value.startsWith("/images/")) {
+      for (const publicDir of PUBLIC_DIRS) {
+        const filePath = path.resolve(publicDir, `.${value}`);
+        const imagesDir = path.resolve(publicDir, "images");
+
+        if (!filePath.startsWith(imagesDir + path.sep)) {
+          continue;
+        }
+
+        if (fs.existsSync(filePath)) {
+          buffer = fs.readFileSync(filePath);
+          break;
+        }
+      }
+    }
+
+    if (!buffer) return {};
+
+    const dimensions = imageSize(buffer);
+
+    return {
+      imageWidth: dimensions.width,
+      imageHeight: dimensions.height,
+      imageType: IMAGE_MIME_TYPES[dimensions.type],
+    };
+  } catch {
+    return {};
+  }
 }
 
 export function normalizeProduct(body, existingId) {
@@ -111,6 +176,30 @@ export function normalizeProduct(body, existingId) {
           keywords: seoKeywords || undefined,
         }
       : undefined;
+      
+      const ogTitle = String(body.openGraph?.title || "").trim();
+      const ogDescription = String(body.openGraph?.description || "").trim();
+      const ogImage = String(body.openGraph?.image || "").trim();
+      const ogImageAlt = String(body.openGraph?.imageAlt || "").trim();
+      
+      const ogImageMetadata = getImageMetadata(
+        ogImage || images[0]
+      );
+      
+      const openGraph =
+        ogTitle ||
+        ogDescription ||
+        ogImage ||
+        ogImageAlt ||
+        ogImageMetadata.imageWidth
+          ? {
+              title: ogTitle || undefined,
+              description: ogDescription || undefined,
+              image: ogImage || undefined,
+              imageAlt: ogImageAlt || undefined,
+              ...ogImageMetadata,
+            }
+          : undefined;
 
   return {
     id,
@@ -122,6 +211,9 @@ export function normalizeProduct(body, existingId) {
     description,
     descriptionBlocks,
     briefDescription: String(body.briefDescription || "").trim(),
+    ...(Object.prototype.hasOwnProperty.call(body, "extraInfo")
+      ? { extraInfo: String(body.extraInfo ?? "").trim() }
+      : {}),
     catalogCardTeaser: String(body.catalogCardTeaser || "").trim() || undefined,
     modalNutrition,
     images: images.length > 0 ? images : ["/images/home/hero-bg.png"],
@@ -129,6 +221,7 @@ export function normalizeProduct(body, existingId) {
     breadcrumbs: productBreadcrumbs(name, categorySlug),
     urlSlug: slugifyId(body.urlSlug || body.id || id) || id,
     seo,
+    openGraph,
     advantages: Array.isArray(body.advantages)
       ? body.advantages.map((item) => String(item).trim()).filter(Boolean)
       : undefined,

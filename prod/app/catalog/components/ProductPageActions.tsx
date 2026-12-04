@@ -26,12 +26,12 @@ export default function ProductPageActions({ product }: { product: ProductData }
             href: productPublicPath(product),
           })
         }
-        className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-lg bg-[#3D8C13] px-5 text-base font-medium text-white transition-colors hover:bg-[#347710] sm:min-w-[200px] sm:flex-initial sm:px-8"
+        className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-lg bg-primary px-5 typography-body font-medium text-white transition-colors hover:bg-primary-hover sm:min-w-[200px] sm:flex-initial sm:px-8"
       >
         <Image src={cartIcon} alt="" width={22} height={22} className="brightness-0 invert" />
         В корзину
       </button>
-      <FavoriteHeartButton productId={product.id} iconSize={22} className="h-12 w-12 shrink-0" />
+      <FavoriteHeartButton productId={product.id} iconSize={28} className="h-12 w-12 shrink-0" />
     </div>
   )
 }

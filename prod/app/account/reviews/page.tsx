@@ -7,6 +7,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useToast } from '@/contexts/ToastContext'
 import { useHomeContent } from '@/hooks/useHomeContent'
 import { useUserOrders } from '@/hooks/useUserOrders'
+import RatingStars from '@/components/ui/RatingStars'
+import Button from '@/components/ui/Button'
 import {
   fetchMyReviews,
   getReviewableProducts,
@@ -87,24 +89,24 @@ export default function AccountReviewsPage() {
     <AccountSectionCard title="Отзывы">
       {reviewable.length > 0 ? (
         <section className="mb-8">
-          <h2 className="mb-4 text-lg font-semibold text-black">Оставить отзыв о покупке</h2>
+          <h2 className="mb-4 typography-body-large font-medium text-brand">Оставить отзыв о покупке</h2>
           <ul className="space-y-3">
             {reviewable.map((product) => (
               <li
                 key={product.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D2B48C]/50 bg-white/70 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] p-4 sm:p-5"
               >
                 <div>
-                  <p className="font-medium text-black">{product.name}</p>
-                  <p className="text-xs text-[#707070]">Заказ {product.orderId}</p>
+                  <p className="typography-body-large font-medium text-brand">{product.name}</p>
+                  <p className="typography-body font-medium text-secondary mt-1">Заказ {product.orderId}</p>
                 </div>
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                  size="sm"
                   onClick={() => setReviewTarget(product)}
-                  className="rounded-full bg-[#3D8C13] px-4 py-2 text-sm font-medium text-white hover:bg-[#367c11]"
                 >
                   Написать отзыв
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
@@ -112,14 +114,14 @@ export default function AccountReviewsPage() {
       ) : null}
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold text-black">Мои отзывы</h2>
+        <h2 className="typography-body-large font-medium text-brand mb-4">Мои отзывы</h2>
 
         {ordersLoading ? (
           <p className="text-sm text-[#707070]">Загрузка...</p>
         ) : reviews.length === 0 ? (
-          <div className="rounded-xl border border-[#D2B48C]/50 bg-white/60 px-6 py-12 text-center">
-            <p className="text-lg text-[#232326]/80">Вы ещё не оставляли отзывов</p>
-            <p className="mt-2 text-sm text-[#232326]/60">
+          <div className="rounded-xl border border-[#D2B48C]/50 bg-[var(--color-beige-100)] px-6 py-12 text-center">
+            <p className="typography-body-large font-semibold text-brand">Вы ещё не оставляли отзывов</p>
+            <p className="typography-body font-normal text-brand mt-4">
               После заказа здесь появится возможность оценить купленные товары.
             </p>
           </div>
@@ -128,12 +130,12 @@ export default function AccountReviewsPage() {
             {reviews.map((review) => (
               <li
                 key={review.id}
-                className="rounded-xl border border-[#D2B48C]/50 bg-white/70 p-4 sm:p-5"
+                className="rounded-xl border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-medium text-black">{review.productLabel}</p>
-                    <p className="mt-1 text-xs text-[#707070]">{review.date}</p>
+                    <p className="typography-body-large font-medium text-brand">{review.productLabel}</p>
+                    <p className="typography-body font-normal text-brand mt-1">{review.date}</p>
                   </div>
                   <div className="text-right">
                     <span
@@ -148,7 +150,7 @@ export default function AccountReviewsPage() {
                       {REVIEW_STATUS_LABELS[review.status]}
                     </span>
                     <div className="mt-2">
-                      <StarRow count={review.rating} />
+                      <RatingStars rating={review.rating} />
                     </div>
                   </div>
                 </div>

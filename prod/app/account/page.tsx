@@ -22,22 +22,22 @@ export default function AccountPersonalPage() {
 
   return (
     <AccountSectionCard title="Личный кабинет">
-      <dl className="space-y-4 sm:space-y-5">
-        <div className="grid grid-cols-1 gap-1 border-b border-[#D2B48C]/40 pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
-          <dt className="text-sm text-[#707070] sm:text-[15px]">Фамилия и Имя</dt>
-          <dd className="text-sm font-medium text-black sm:text-[15px]">{fullName}</dd>
+      <dl className="space-y-4 sm:space-y-5 mt-8">
+        <div className="grid grid-cols-1 gap-1 border-b border-[var(--color-beige-300)] pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
+          <dt className="typography-body font-normal text-brand">Фамилия и Имя</dt>
+          <dd className="typography-body font-medium text-brand">{fullName}</dd>
         </div>
-        <div className="grid grid-cols-1 gap-1 border-b border-[#D2B48C]/40 pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
-          <dt className="text-sm text-[#707070] sm:text-[15px]">Контактный Email</dt>
-          <dd className="text-sm font-medium text-black sm:text-[15px]">{email}</dd>
+        <div className="grid grid-cols-1 gap-1 border-b border-[var(--color-beige-300)] pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
+          <dt className="typography-body font-normal text-brand">Контактный Email</dt>
+          <dd className="typography-body font-medium text-brand">{email}</dd>
         </div>
-        <div className="grid grid-cols-1 gap-1 border-b border-[#D2B48C]/40 pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
-          <dt className="text-sm text-[#707070] sm:text-[15px]">Контактный телефон</dt>
-          <dd className="text-sm font-medium text-black sm:text-[15px]">{phone}</dd>
+        <div className="grid grid-cols-1 gap-1 border-b border-[var(--color-beige-300)] pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
+          <dt className="typography-body font-normal text-brand">Контактный телефон</dt>
+          <dd className="typography-body font-medium text-brand">{phone}</dd>
         </div>
-        <div className="grid grid-cols-1 gap-1 border-b border-[#D2B48C]/40 pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
-          <dt className="text-sm text-[#707070] sm:text-[15px]">Сумма заказов</dt>
-          <dd className="text-sm font-medium text-black sm:text-[15px]">
+        <div className="grid grid-cols-1 gap-1 border-b border-[var(--color-beige-300)] pb-4 sm:grid-cols-[minmax(140px,200px)_1fr] sm:gap-4 sm:items-baseline">
+          <dt className="typography-body font-normal text-brand">Сумма заказов</dt>
+          <dd className="typography-body font-medium text-brand">
             {loading ? '…' : `${ordersTotal.toLocaleString('ru-RU')}₽`}
           </dd>
         </div>
@@ -50,7 +50,7 @@ export default function AccountPersonalPage() {
             logout()
             router.push('/')
           }}
-          className="text-sm text-[#707070] transition-colors hover:text-black"
+          className="typography-body font-medium text-secondary transition-colors hover:text-black"
         >
           Выйти из аккаунта
         </button>

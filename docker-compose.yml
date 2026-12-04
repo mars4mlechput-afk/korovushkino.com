@@ -17,6 +17,25 @@ services:
       retries: 10
       start_period: 10s
 
+  catalog-export:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend-base
+    profiles:
+      - tools
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-korovushkino}
+      DB_SSL_INSECURE: "false"
+    volumes:
+      - ./prod/data:/prod/data
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["node", "scripts/export-products.js"]
+    restart: "no"
+  
   app:
     build:
       context: .

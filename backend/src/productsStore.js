@@ -132,6 +132,22 @@ export async function getProductImage(idOrSlug, index = 0) {
   return { redirectTo: src };
 }
 
+export async function getProductOgImage(idOrSlug) {
+  const product = await getProduct(idOrSlug);
+  if (!product) return null;
+
+  const src =
+    String(product.openGraph?.image || "").trim() ||
+    String(product.images?.[0] || "").trim() ||
+    "/images/home/hero-bg.png";
+
+  if (isDataImageUrl(src)) {
+    return parseDataUrl(src);
+  }
+
+  return { redirectTo: src };
+}
+
 export async function getProductsRecord() {
   const products = await listProducts();
   return Object.fromEntries(products.map((product) => [product.id, product]));

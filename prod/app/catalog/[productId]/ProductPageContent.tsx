@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import type { ProductData } from '@/lib/api/productsData'
 import { CATEGORY_LABELS } from '@/lib/api/productsData'
@@ -11,10 +10,10 @@ import { ProductDescription } from '../components/ProductDescription'
 import ProductSeoHead from '../components/ProductSeoHead'
 import ContentImage from '@/components/ui/ContentImage'
 import { useHomeContent } from '@/hooks/useHomeContent'
-import { averageReviewRating, formatStarString } from '@/lib/reviewRating'
-import { getReviewsForProduct } from '@/lib/productReviews'
-import { mergePublishedReviews } from '@/lib/reviewsDisplay'
 import { fetchPublishedReviews, readApprovedReviews, type UserReview } from '@/lib/userReviewsStore'
+import RatingStars from '@/components/ui/RatingStars'
+import { usePublishedProductRatings } from '@/hooks/usePublishedProductRatings'
+import { useMemo } from 'react'
 
 const PLACEHOLDER = '/images/home/hero-bg.png'
 
@@ -30,13 +29,15 @@ export default function ProductPageContent({
   initialProduct: ProductData | null
 }) {
   const { product: resolvedProduct, loading, slug } = useResolvedCatalogProduct(paramSlug)
-  const [approvedUserReviews, setApprovedUserReviews] = useState<UserReview[]>(() => readApprovedReviews())
-  const { content: homeContent } = useHomeContent()
   const product = resolvedProduct ?? initialProduct
 
-  useEffect(() => {
-    void fetchPublishedReviews().then(setApprovedUserReviews)
-  }, [])
+  const ratingProducts = useMemo(
+    () => (product ? [product] : []),
+    [product]
+  )
+  
+  const { ratingsByProductId } =
+    usePublishedProductRatings(ratingProducts)
 
   if (loading && !product) {
     return (
@@ -66,22 +67,20 @@ export default function ProductPageContent({
   const mainImage = product.images[0] ?? PLACEHOLDER
   const categoryHref = `/catalog?category=${product.categorySlug}`
   const categoryLabel = CATEGORY_LABELS[product.categorySlug]
-  const publishedReviews = mergePublishedReviews(
-    homeContent.reviews.items,
-    approvedUserReviews,
-    homeContent.reviews.replyAuthorLabel
-  )
-  const productReviews = getReviewsForProduct(publishedReviews, product)
-  const avgRating = productReviews.length ? averageReviewRating(productReviews) : 0
+
+  const ratingStats = ratingsByProductId.get(product.id)
+
+  const avgRating = ratingStats?.rating ?? 0
+  const reviewCount = ratingStats?.count ?? 0
 
   return (
     <div>
       <ProductSeoHead product={product} />
-      <div className="h-1 w-full bg-[#3D8C13]" aria-hidden />
+      <div className="h-1 w-full" aria-hidden />
 
-      <section className="py-6 sm:py-8">
-        <div className="container">
-          <nav className="mb-4 text-sm text-[#232326]/55 sm:text-[15px]" aria-label="Навигация">
+      <section className="pt-8 md:pt-16 flex justify-center">
+        <div className="container max-w-[960px]">
+          <nav className="text-sm text-[#232326]/55 sm:text-[15px]" aria-label="Навигация">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="transition-colors hover:text-[#232326]">
@@ -110,17 +109,13 @@ export default function ProductPageContent({
               <li className="text-[#232326]/70">{product.name}</li>
             </ol>
           </nav>
-
-          <h1 className="text-[28px] font-normal leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]">
-            {product.name}
-          </h1>
         </div>
       </section>
 
-      <section className="pb-8 sm:pb-10 lg:pb-12">
-        <div className="container">
+      <section className="pt-4 md:pt-8 pb-24">
+        <div className="container max-w-[960px]">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="relative aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-xl bg-[#F5F0E8] lg:col-span-5 lg:aspect-auto lg:min-h-[420px]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F5F0E8] col-span-1 lg:col-span-6">
               <ContentImage
                 src={mainImage}
                 alt={productImageAlt(product, 0)}
@@ -131,24 +126,23 @@ export default function ProductPageContent({
               />
             </div>
 
-            <div className="min-w-0 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-0 lg:col-span-6">
+              <div className="flex flex-wrap flex-col gap-2">
+                <h1 className="typography-h3 sm:typography-h2 text-brand leading-tight text-[#1F1F1F] sm:text-[32px] lg:text-[36px]">
+                  {product.name}
+                </h1>
                 <Link
                   href={productReviewsHref(product)}
-                  className="group inline-flex items-center gap-2 text-sm text-[#9A9A9A] transition-colors hover:text-[#3D8C13]"
+                  className="group inline-flex items-center gap-2 typography-body font-normal text-secondary transition-colors hover:text-primary"
                 >
+                  <RatingStars rating={avgRating} />
+                  <span className="typography-body-large font-semibold text-[var(--color-orange-500)] pb-1">{avgRating.toFixed(1)}</span>
                   <span className="underline-offset-4 group-hover:underline">Отзывы</span>
-                  <span
-                    className="inline-flex gap-0.5 text-lg leading-none text-[#C8C8C8] transition-colors group-hover:text-[#C88C39]"
-                    aria-hidden
-                  >
-                    {formatStarString(avgRating)}
-                  </span>
                 </Link>
               </div>
 
               {product.briefDescription ? (
-                <p className="mt-4 text-base font-medium leading-relaxed text-[#232326] sm:text-lg">
+                <p className="mt-4 typography-body text-brand leading-relaxed">
                   {product.briefDescription}
                 </p>
               ) : null}
@@ -156,17 +150,18 @@ export default function ProductPageContent({
               <ProductDescription description={product.description} blocks={product.descriptionBlocks} />
 
               {product.modalNutrition ? (
-                <div className="mt-5 space-y-1 text-sm leading-relaxed text-black sm:text-[15px]">
-                  <p>
-                    <span className="text-[#707070]">На 100 г — </span>
+                <div className="mt-5 space-y-1">
+                  <p className="typography-body font-medium text-brand">
+                    <span className="typography-body font-medium text-secondary">На 100 г</span>
+                    <br />
                     {product.modalNutrition.macrosPer100g}
                   </p>
-                  <p className="font-medium">{product.modalNutrition.kcal} ккал</p>
+                  <p className="typography-body font-medium text-brand">{product.modalNutrition.kcal} ккал</p>
                 </div>
               ) : null}
 
               {product.advantages && product.advantages.length > 0 ? (
-                <ul className="mt-6 space-y-2 text-sm text-[#232326] sm:text-[15px]">
+                <ul className="mt-6 space-y-2 typography-body text-brand">
                   {product.advantages.map((item) => (
                     <li key={item} className="flex gap-2">
                       <span className="text-[#3D8C13]" aria-hidden>
@@ -179,9 +174,9 @@ export default function ProductPageContent({
               ) : null}
 
               <div className="mt-6">
-                <p className="text-2xl font-bold text-black sm:text-[28px]">
+                <p className="typography-h2 text-brand flex flex-col">
                   {product.price.toLocaleString('ru-RU')}₽
-                  <span className="text-base font-normal text-[#707070] sm:text-lg"> / {product.series}</span>
+                  <span className="typography-body-large text-secondary">{product.series}</span>
                 </p>
               </div>
 
@@ -189,11 +184,19 @@ export default function ProductPageContent({
 
               <Link
                 href="/catalog"
-                className="mt-8 inline-block text-sm font-medium text-[#3D8C13] underline-offset-2 hover:underline"
+                className="mt-8 inline-block typography-body font-medium text-primary underline-offset-2 hover:underline"
               >
                 ← Вернуться в каталог
               </Link>
             </div>
+            {product.extraInfo?.trim() ? (
+                <div className="mt-5 col-span-1 lg:col-span-12">
+                  <h2 className="typography-h3 font-semibold text-brand">Дополнительная информация</h2>
+                  <p className="mt-2 whitespace-pre-line typography-body text-brand font-normal leading-relaxed">
+                    {product.extraInfo.trim()}
+                  </p>
+                </div>
+              ) : null}
           </div>
         </div>
       </section>

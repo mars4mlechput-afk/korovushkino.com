@@ -38,7 +38,7 @@ export default function CheckoutDeliveryTimeSection({
 
       {!editing && value ? (
         <div className={`mt-4 flex items-center justify-between gap-3 border-t ${checkoutSectionDividerClass} pt-4`}>
-          <p className="text-sm text-[#1F1F1F] sm:text-[15px]">
+          <p className="typography-body font-normal text-brand">
             {value.date} {value.time}
           </p>
           <button
@@ -55,7 +55,7 @@ export default function CheckoutDeliveryTimeSection({
       {editing ? (
         <div className={`mt-4 space-y-3 border-t ${checkoutSectionDividerClass} pt-4`}>
           <label className="block">
-            <span className="mb-1.5 block text-sm text-[#232326]/70">Дата</span>
+            <span className="mb-2 typography-body font-normal text-brand">Дата</span>
             <input
               type="text"
               value={draft.date}
@@ -65,7 +65,7 @@ export default function CheckoutDeliveryTimeSection({
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-sm text-[#232326]/70">Время</span>
+            <span className="mb-2 typography-body font-normal text-brand">Время</span>
             <input
               type="text"
               value={draft.time}
@@ -79,7 +79,7 @@ export default function CheckoutDeliveryTimeSection({
               type="button"
               onClick={onSave}
               disabled={!draft.date.trim() || !draft.time.trim()}
-              className="rounded-lg bg-[#3D8C13] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#367c11] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#367c11] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Готово
             </button>

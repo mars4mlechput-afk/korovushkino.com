@@ -13,6 +13,10 @@ prod/*.tsbuildinfo
 prod/next-env.d.ts
 prod/data/
 
+# Generated product catalog snapshot
+/prod/data/products.json
+/prod/data/products.json.tmp
+
 # --- backend ---
 backend/node_modules/
 backend/.env

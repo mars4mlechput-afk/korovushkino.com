@@ -14,11 +14,11 @@ export default function FavoritesEntryButton({ className, onNavigate }: Favorite
   const { user, loading, openLoginModal } = useAuth()
   const { favoriteCount } = useFavorites()
 
-  const icon = <Image src="/images/header/icon-favorites.svg" alt="" width={22} height={22} />
+  const icon = <Image src="/images/header/icon-favorites.svg" alt="" width={28} height={28} className="group-hover:scale-105 transition-transform" />
 
   const badge =
     user && favoriteCount > 0 ? (
-      <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-0.5 text-[10px] font-bold leading-none text-white ring-2 ring-[#3D8C13]">
+      <span className="absolute md:right-0.5 -right-1 md:top-0.5 -top-1 flex md:h-[18px] h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[var(--color-orange-500)] px-0.5 pb-0.5 md:text-[14px] text-[12px] font-bold leading-none text-white">
         {favoriteCount > 9 ? '9+' : favoriteCount}
       </span>
     ) : null
