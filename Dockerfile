@@ -10,6 +10,21 @@ RUN npm ci --omit=dev --no-audit --no-fund \
 
 COPY backend/ ./
 
+# Export the product catalog from the database used by this environment.
+# The deployment must expose DATABASE_URL (and optionally DB_SSL_INSECURE)
+# as Docker build arguments.
+FROM backend-base AS catalog-export
+
+ARG DATABASE_URL
+ARG DB_SSL_INSECURE
+
+ENV NODE_ENV=production
+
+RUN node -e \
+  'if (!process.env.DATABASE_URL) { console.error("DATABASE_URL build argument is required to export the product catalog"); process.exit(1) }'
+
+RUN node scripts/export-products.js
+
 
 # Stage 2: Frontend static build
 FROM node:20-alpine AS frontend-build
@@ -22,6 +37,8 @@ RUN npm ci --include=dev --no-audit --no-fund \
   || (echo "npm ci retry..." && sleep 5 && npm ci --include=dev --no-audit --no-fund)
 
 COPY prod/ ./
+
+COPY --from=catalog-export /prod/data/products.json ./data/products.json
 
 ENV NODE_ENV=production
 

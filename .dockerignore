@@ -17,6 +17,7 @@
 **/out
 **/coverage
 **/*.tsbuildinfo
+/prod/data/
 
 # Environment variables
 **/.env
