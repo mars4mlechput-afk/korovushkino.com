@@ -218,8 +218,8 @@ export default function AuthModal() {
         {view === 'code' && emailCodeRequired ? (
           <form onSubmit={(event) => void handleCodeSubmit(event)} className="space-y-5">
             <div className="text-center">
-              <h2 className="text-2xl font-normal text-[#1F1F1F]">Код из письма</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#232326]/80">
+              <h2 className="typography-h2 text-brand font-medium">Код из письма</h2>
+              <p className="mt-3 typography-body text-brand font-normal">
                 Мы отправили код подтверждения на {email}.
               </p>
             </div>
@@ -237,30 +237,31 @@ export default function AuthModal() {
                   value={digit}
                   onChange={(event) => handleCodeChange(index, event.target.value)}
                   onKeyDown={(event) => handleCodeKeyDown(index, event)}
-                  className="h-12 w-10 rounded-lg border border-[#D2B48C] bg-white text-center text-lg text-[#1F1F1F] outline-none focus:border-[#3D8C13] sm:h-14 sm:w-12 sm:text-xl"
+                  className="h-12 w-10 rounded-lg border border-[var(--color-beige-300)] bg-white text-center text-lg text-brand outline-none focus:border-primary sm:h-14 sm:w-12 sm:text-xl"
                 />
               ))}
             </div>
 
             {error ? <p className="text-center text-sm text-red-600">{error}</p> : null}
 
-            <button
-              type="submit"
-              disabled={submitting || codeDigits.join('').length !== CODE_LENGTH}
-              className={primaryButtonClassName}
-            >
+            
+            <Button 
+            className="w-full disabled:cursor-not-allowed disabled:opacity-60"
+            variant="primary" size="lg" type="submit" disabled={submitting || codeDigits.join('').length !== CODE_LENGTH}>
               {submitting ? 'Проверяем...' : 'Войти'}
-            </button>
-
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => void handleResendCode()}
-              className={outlineButtonClassName}
-            >
+            </Button>
+            <Button 
+            className="w-full disabled:cursor-not-allowed disabled:opacity-60"
+            variant="outline" size="lg" type="button" disabled={submitting} onClick={() => void handleResendCode()}>
               Отправить код повторно
-            </button>
+            </Button>
 
+            <Button 
+            className="w-full disabled:cursor-not-allowed disabled:opacity-60"
+            variant="outline" size="lg" type="button" disabled={submitting} onClick={() => { setView('email'); setCodeDigits(emptyCodeDigits()); setError(''); }}>
+              Изменить почту
+            </Button>
+            {/*
             <button
               type="button"
               onClick={() => {
@@ -272,6 +273,7 @@ export default function AuthModal() {
             >
               Изменить почту
             </button>
+            */}
           </form>
         ) : null}
       </ModalPanel>
