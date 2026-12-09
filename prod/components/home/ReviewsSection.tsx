@@ -250,15 +250,15 @@ export default function ReviewsSection() {
                     </p>
 
                     {review.replyText ? (
-                      <div className="ml-10 border-t border-[#C88C39]/40 pt-4 sm:ml-14 lg:ml-16">
-                        <div className="flex flex-wrap items-start gap-3">
-                          <ReviewAccountAvatar size="sm" />
+                      <div className="ml-10 border-t border-[var(--color-beige-300)] pt-4 sm:ml-14 lg:ml-16">
+                        <div className="flex flex-wrap items-start gap-4 pl-5" style={{  borderLeft: '2px solid #1ea167', borderRadius: '2px', }}>
+                          {/* <ReviewAccountAvatar size="sm" /> */}
                           <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <span className="font-normal">{content.reviews.replyAuthorLabel}</span>
-                              <span className="text-black/80">{review.replyDate}</span>
+                            <div className="flex flex-col-reverse items-baseline justify-between gap-2">
+                              <span className="typography-body-large text-brand font-medium">{content.reviews.replyAuthorLabel}</span>
+                              <span className="typography-body text-[var(--color-brown-300)]">{review.replyDate}</span>
                             </div>
-                            <p className="mt-2">{review.replyText}</p>
+                            <p className="mt-2 typography-body text-brand font-normal italic">{review.replyText}</p>
                           </div>
                         </div>
                       </div>
