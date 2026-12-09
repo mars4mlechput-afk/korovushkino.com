@@ -250,7 +250,7 @@ export default function ReviewsSection() {
                     </p>
 
                     {review.replyText ? (
-                      <div className="ml-10 border-t border-[var(--color-beige-300)] pt-4 sm:ml-14 lg:ml-16">
+                      <div className="border-t border-[var(--color-beige-300)] pt-4">
                         <div className="flex flex-wrap items-start gap-4 pl-5" style={{  borderLeft: '2px solid #1ea167', borderRadius: '2px', }}>
                           {/* <ReviewAccountAvatar size="sm" /> */}
                           <div className="min-w-0 flex-1">
