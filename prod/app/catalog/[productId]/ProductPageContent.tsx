@@ -15,7 +15,7 @@ import RatingStars from '@/components/ui/RatingStars'
 import { usePublishedProductRatings } from '@/hooks/usePublishedProductRatings'
 import { useMemo } from 'react'
 
-const PLACEHOLDER = '/images/home/hero-bg.png'
+const PLACEHOLDER = '/images/home/hero-bg.webp'
 
 function productImageAlt(product: ProductData, index = 0) {
   return product.imageAlts?.[index]?.trim() || product.name

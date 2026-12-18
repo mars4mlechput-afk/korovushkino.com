@@ -559,7 +559,7 @@ export default function AdminProductForm({
 
 function buildImagesList(mainImage: string | undefined, extraImages: string[]) {
   const extra = extraImages.map((item) => item.trim()).filter(Boolean)
-  const primary = mainImage?.trim() || extra[0] || '/images/home/hero-bg.png'
+  const primary = mainImage?.trim() || extra[0] || '/images/home/hero-bg.webp'
   return [primary, ...extra.filter((item) => item !== primary)]
 }
 

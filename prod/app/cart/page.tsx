@@ -53,7 +53,7 @@ export default function CartPage() {
                           src={item.image}
                           alt={item.name}
                           fill
-                          className="object-contain"
+                          className="object-cover"
                           sizes="(max-width: 640px) 96px, 112px"
                         />
                       </div>

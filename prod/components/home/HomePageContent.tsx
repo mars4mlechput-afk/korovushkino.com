@@ -18,7 +18,7 @@ export default function HomePageContent() {
   return (
     <div className="min-h-screen">
       <section
-        className="relative bg-cover bg-center bg-no-repeat pb-8 pt-8 sm:pb-20 sm:pt-10 h-[85vh] flex items-end rounded-b-2xl overflow-clip lg:[background-position-y:25%]"
+        className="relative bg-cover bg-center bg-no-repeat pb-8 pt-8 sm:pb-20 sm:pt-10 h-[85vh] flex items-end rounded-b-2xl overflow-clip"
         style={{ backgroundImage: `url('${hero.backgroundImage}')`}}
         aria-label={hero.backgroundImageAlt}
       >
@@ -27,9 +27,9 @@ export default function HomePageContent() {
         style={{ background: `linear-gradient(35deg, rgba(0, 0, 0, 0.75) 14.13%, rgba(0, 0, 0, 0.00) 56.38%)`}}></div>
         <div className="container relative z-10">
           <div className="max-w-[402px]">
-            <div className='text-[--color-beige-300] uppercase font-bold text-sm mb-2'>Просто и выгодно</div>
+            <div className='text-[--color-beige-300] uppercase font-bold text-sm mb-2'>Просто и удобно</div>
             <TaggedHeading
-              tag={resolveHeadingTag(hero.titleTag, 'h1')}
+              tag={resolveHeadingTag(hero.titleTag, 'h2')}
               className="mb-5 text-[52px] md:text-[64px] font-medium leading-[0.9] text-white tracking-[-0.03rem]"
             >
               {hero.title}

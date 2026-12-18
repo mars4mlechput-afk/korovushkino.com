@@ -6,6 +6,7 @@ import ModalOverlay, { ModalPanel } from '@/components/ui/ModalOverlay'
 import { useAuth } from '@/contexts/AuthContext'
 import { useScrollLock } from '@/lib/useScrollLock'
 import Button from '@/components/ui/Button'
+import Link from 'next/link'
 
 type ModalView = 'email' | 'code'
 
@@ -209,7 +210,7 @@ export default function AuthModal() {
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#D2B48C] text-brand"
               />
               <span>
-                Входя или регистрируясь, вы соглашаетесь с условиями оферты и политикой конфиденциальности.
+                Входя или регистрируясь, вы соглашаетесь с условиями оферты и <Link href="/privacy" className="text-primary underline" onClick={() => closeLoginModal()}>политикой конфиденциальности</Link>.
               </span>
             </label>
           </form>

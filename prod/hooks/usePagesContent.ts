@@ -15,27 +15,45 @@ export function usePagesContent() {
   const reload = useCallback(async () => {
     try {
       const data = await fetchPublicContent<Partial<PagesContent>>('pages')
-      setContent(data.content ? mergePagesContent(data.content) : DEFAULT_PAGES_CONTENT)
+      setContent(
+        data.content
+          ? mergePagesContent(data.content)
+          : DEFAULT_PAGES_CONTENT
+      )
     } catch {
       setContent(DEFAULT_PAGES_CONTENT)
     }
+
     setHydrated(true)
   }, [])
 
   useEffect(() => {
     void reload()
+
     const onUpdate = () => void reload()
+
     window.addEventListener('pages-content-updated', onUpdate)
+
     return () => {
       window.removeEventListener('pages-content-updated', onUpdate)
     }
   }, [reload])
 
-  const save = useCallback((next: PagesContent) => {
+  const save = useCallback(async (next: PagesContent) => {
+    // Сначала дожидаемся фактического завершения сохранения на сервере
+    await adminSaveContent('pages', next)
+
+    // Обновляем локальное состояние только после успешного сохранения
     setContent(next)
-    void adminSaveContent('pages', next)
+
+    // Уведомляем остальные компоненты только после сохранения
     window.dispatchEvent(new Event('pages-content-updated'))
   }, [])
 
-  return { content, hydrated, save, reset: () => save(DEFAULT_PAGES_CONTENT) }
+  return {
+    content,
+    hydrated,
+    save,
+    reset: () => save(DEFAULT_PAGES_CONTENT),
+  }
 }

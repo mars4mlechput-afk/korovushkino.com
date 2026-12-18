@@ -242,7 +242,7 @@ export const DEFAULT_PAGES_CONTENT: PagesContent = {
       },
       {
         id: 'weekly',
-        title: 'Корзина недельная',
+        title: 'Корзина рыбная',
         titleTag: 'h2',
         description:
           'Сбалансированный набор на несколько дней: молочное, мясо, яйца и базовые продукты для стола. Удобно заказать разом и не думать о списке покупок на неделю вперёд.',
@@ -251,7 +251,7 @@ export const DEFAULT_PAGES_CONTENT: PagesContent = {
         calories: '145 ккал',
         price: 4999,
         image: '/images/home/hero-bg.png',
-        imageAlt: 'Корзина недельная — набор фермерских продуктов',
+        imageAlt: 'Корзина рыбная — набор фермерских продуктов',
       },
     ],
   },

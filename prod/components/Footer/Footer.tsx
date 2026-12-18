@@ -54,7 +54,7 @@ export default function Footer() {
             <div className="min-w-0 flex-1 lg:max-w-[min(100%,58%)] lg:pr-4">
               <div className="max-w-2xl">
                 <TaggedHeading
-                  tag={resolveHeadingTag(footer.newsletterTitleTag, 'h2')}
+                  tag={resolveHeadingTag(footer.newsletterTitleTag, 'p')}
                   className="text-lg font-bold text-brand sm:text-xl"
                 >
                   {footer.newsletterTitle}

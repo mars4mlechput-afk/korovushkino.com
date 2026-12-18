@@ -61,6 +61,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       { id: 'whatsapp', label: 'WhatsApp', href: 'https://www.whatsapp.com', enabled: true },
       { id: 'vk', label: 'ВКонтакте', href: 'https://vk.com/', enabled: true },
       { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/', enabled: true },
+      { id: 'max', label: 'Max', href: 'https://max.com/', enabled: true },
     ],
   },
   returnsModal: {

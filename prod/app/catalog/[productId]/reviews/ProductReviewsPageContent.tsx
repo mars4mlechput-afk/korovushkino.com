@@ -15,7 +15,7 @@ import { mergePublishedReviews } from '@/lib/reviewsDisplay'
 import { fetchPublishedReviews, type UserReview } from '@/lib/userReviewsStore'
 import RatingStars from '@/components/ui/RatingStars'
 
-const PLACEHOLDER = '/images/home/hero-bg.png'
+const PLACEHOLDER = '/images/home/hero-bg.webp'
 
 function StarsFilled({ count, suffix }: { count: number; suffix: string }) {
   return (
@@ -145,7 +145,7 @@ export default function ProductReviewsPageContent({ product }: { product: Produc
                     {review.replyText ? (
                       <div className="ml-8 mt-5 rounded-lg border border-[var(--color-beige-300)] bg-[var(--color-beige-100)] p-4 sm:ml-12 sm:p-5 lg:ml-14">
                         <div className="flex flex-wrap items-start gap-3">
-                          <ReviewAccountAvatar size="sm" />
+                          <ReviewAccountAvatar />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
                               <span className="typography-body font-medium text-brand">

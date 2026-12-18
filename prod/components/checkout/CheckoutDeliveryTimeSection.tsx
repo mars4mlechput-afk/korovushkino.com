@@ -8,7 +8,9 @@ import {
   checkoutSectionErrorClass,
   checkoutSectionDividerClass,
   checkoutSectionTitleClass,
+  checkoutPrimaryButtonClass,
 } from '@/components/checkout/checkoutStyles'
+
 import { EditIcon } from '@/components/checkout/CheckoutIcons'
 
 type CheckoutDeliveryTimeSectionProps = {
@@ -79,7 +81,7 @@ export default function CheckoutDeliveryTimeSection({
               type="button"
               onClick={onSave}
               disabled={!draft.date.trim() || !draft.time.trim()}
-              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#367c11] disabled:cursor-not-allowed disabled:opacity-50"
+              className={checkoutPrimaryButtonClass}
             >
               Готово
             </button>

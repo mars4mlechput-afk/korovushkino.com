@@ -3,6 +3,7 @@
 import { Suspense, useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 
+
 /** Прокрутка в начало при смене страницы или query (каталог, якоря). */
 function ScrollOnRouteInner() {
   const pathname = usePathname()
@@ -17,6 +18,16 @@ function ScrollOnRouteInner() {
 }
 
 export default function ScrollToTop() {
+  const pathname = usePathname()
+  const normalizedPathname = pathname.replace(/\/+$/, '') || '/'
+
+  if (
+    normalizedPathname === '/checkout' ||
+    normalizedPathname === '/cart'
+  ) {
+    return null
+  }
+
   return (
     <>
       <Suspense fallback={null}>

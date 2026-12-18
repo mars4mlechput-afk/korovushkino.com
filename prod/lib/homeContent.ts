@@ -73,7 +73,7 @@ export type HomeContent = {
 
 export const DEFAULT_HOME_CONTENT: HomeContent = {
   hero: {
-    backgroundImage: '/images/home/hero_banner.png',
+    backgroundImage: '/images/home/hero-bg.webp',
     backgroundImageAlt: 'Фермерские продукты Коровушкино',
     title: 'Собери свою корзину',
     titleTag: 'h1',
