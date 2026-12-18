@@ -5,8 +5,8 @@ import CatalogPageContent from './CatalogPageContent'
 import CatalogGridSkeleton from './components/CatalogGridSkeleton'
 
 export const metadata: Metadata = {
-  title: 'Каталог | Коровушкино',
-  description: 'Натуральные товары с фермы Коровушкино: молоко, мясо, сыры и другое.',
+  title: 'Фермерские продукты с доставкой по Москве и МО | Коровушкино',
+  description: 'Каталог натуральных фермерских продуктов: молоко, творог, сыры, мясо, птица, колбасы и домашние полуфабрикаты. Доставка по Москве и Московской области',
 }
 
 function CatalogFallback() {

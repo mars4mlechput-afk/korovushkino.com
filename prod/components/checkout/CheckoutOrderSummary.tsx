@@ -42,12 +42,12 @@ export default function CheckoutOrderSummary({
           <dt className="typography-body font-normal text-brand">
             Доставка{deliveryLabel && deliveryLabel !== 'Укажите адрес' ? ` (${deliveryLabel})` : ''}
           </dt>
-          <dd className="typography-body-large font-medium text-brand">
+          <dd className="typography-body-large font-medium text-brand whitespace-nowrap">
             {deliveryCost === null ? '—' : `${deliveryCost.toLocaleString('ru-RU')} ₽`}
           </dd>
         </div>
         {requiresDistrict ? (
-          <p className="text-xs leading-relaxed text-[#C88C39]">
+          <p className="text-md font-medium text-[var(--color-orange-500)]">
             Укажите район Москвы в адресе доставки.
           </p>
         ) : null}

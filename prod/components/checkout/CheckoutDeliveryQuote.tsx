@@ -27,22 +27,22 @@ export default function CheckoutDeliveryQuote({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className={`font-medium text-brand ${compact ? 'text-sm' : 'text-sm sm:text-[15px]'}`}>
+          <p className={`font-medium text-brand ${compact ? 'text-sm' : 'typography-body'}`}>
             Стоимость доставки
           </p>
-          <p className="mt-0.5 text-xs text-secondary sm:text-sm">{quote.label}</p>
+          <p className="mt-0.5 text-md font-normal text-secondary">{quote.label}</p>
         </div>
-        <p className={`shrink-0 font-semibold text-brand ${compact ? 'text-sm' : 'text-base'}`}>
+        <p className={`shrink-0 font-medium text-brand ${compact ? 'typography-body' : 'typography-body-large'}`}>
           {quote.cost === null ? '—' : `${quote.cost.toLocaleString('ru-RU')} ₽`}
         </p>
       </div>
 
       {quote.requiresDistrict ? (
-        <p className="mt-2 text-xs leading-relaxed text-[#C88C39]">{requireDistrictMessage}</p>
+        <p className="mt-2 typography-body font-normal text-secondary">{requireDistrictMessage}</p>
       ) : null}
 
       {quote.cost === null && quote.zone === 'outside' ? (
-        <p className="mt-2 text-xs leading-relaxed text-[#707070]">
+        <p className="mt-2 text-md text-brand">
           Стоимость доставки в этот город уточнит менеджер после оформления.
         </p>
       ) : null}

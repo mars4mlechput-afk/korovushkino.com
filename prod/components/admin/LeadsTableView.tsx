@@ -30,14 +30,17 @@ function toOrderRow(order: StoredOrder): LeadRow {
     date: order.date,
     name: order.name,
     phone: order.phone,
+    email: order.email?.trim() || '—',
     total: typeof order.total === 'number' ? `${order.total.toLocaleString('ru-RU')} ₽` : '—',
     delivery:
       typeof order.deliveryCost === 'number' ? `${order.deliveryCost.toLocaleString('ru-RU')} ₽` : '—',
+    deliveryTime: order.deliveryTime?.trim() || '—',
     address: order.address || '—',
     items: order.itemsCount,
     summary: formatOrderItemsSummary(items, order.summary),
     payment: order.paymentMethod || '—',
     status: normalizeOrderStatus(order.status),
+    comment: order.comment?.trim() || '—',
   }
 }
 
@@ -221,7 +224,9 @@ export default function LeadsTableView({
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className={`px-4 py-3 align-top ${column.key === 'summary' ? 'min-w-[220px]' : ''}`}
+                      className={`px-4 py-3 align-top ${column.key === 'summary' ? 'min-w-[220px]' : ''}
+                      ${column.key === 'phone' ? 'text-left whitespace-nowrap' : ''}`
+                    }
                     >
                       {renderCell(column, row)}
                     </td>

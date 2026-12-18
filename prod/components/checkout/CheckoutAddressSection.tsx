@@ -132,12 +132,13 @@ export default function CheckoutAddressSection({
               <select
                 value={draft.district}
                 onChange={(event) => onDraftChange({ ...draft, district: event.target.value })}
+                
                 className={
                   inputClass(invalidFields?.district)
                   + '!appearance-none bg-[url("/images/chevron-down.svg")] bg-no-repeat bg-[length:16px_16px] bg-[right_16px_center] pl-4 pr-10'
                   }
               >
-                <option value="">Район Москвы</option>
+                <option value="" className="text-[var(--color-orange-500)]">Район Москвы</option>
                 {settings.moscowDistricts.map((district) => (
                   <option key={district.id} value={district.id}>
                     {district.name} — {district.price.toLocaleString('ru-RU')} ₽

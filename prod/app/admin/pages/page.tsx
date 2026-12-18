@@ -77,12 +77,29 @@ export default function AdminPagesEditor() {
     })
   }
 
+
+  /*
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
     save(draft)
     setDirty(false)
     showToast('Страницы сайта сохранены')
   }
+  */
+
+
+async function handleSubmit(event: FormEvent) {
+  event.preventDefault()
+
+  try {
+    await save(draft)
+    setDirty(false)
+    showToast('Страницы сайта сохранены')
+  } catch {
+    showToast('Ошибка сохранения страниц сайта')
+  }
+}
+
 
   return (
     <div>
@@ -493,6 +510,7 @@ export default function AdminPagesEditor() {
                     })
                   }
                 />
+                
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field label="На 100 г">
                     <input
@@ -521,6 +539,7 @@ export default function AdminPagesEditor() {
                     />
                   </Field>
                 </div>
+
                 <AdminImageField
                   label="Изображение корзины"
                   value={item.image}

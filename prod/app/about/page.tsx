@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import AboutPageContent from '@/components/pages/AboutPageContent'
 
 export const metadata: Metadata = {
-  title: 'О нас | Коровушкино',
+  title: 'О семейной ферме «Коровушкино»',
   description:
-    'Ферма «Коровушкино» в Тульской области: как всё началось, наше хозяйство, производство и ценности семейной фермы.',
+    'История семейной фермы «Коровушкино», наши принципы производства и забота о качестве натуральных фермерских продуктов. Познакомьтесь с нашей фермой',
 }
 
 export default function AboutPage() {

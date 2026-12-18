@@ -66,7 +66,7 @@ export default function CheckoutPaymentSection({
 
       {editing ? (
         <div className={`mt-4 border-t ${checkoutSectionDividerClass} pt-4`}>
-          <p className="mb-3 text-sm text-[#232326]/70">Выберите способ оплаты</p>
+          <p className="mb-3 typography-body font-normal text-brand">Выберите способ оплаты</p>
           <ul className="space-y-2">
             {methods.map((item) => {
               const selected = method === item.id
@@ -77,11 +77,11 @@ export default function CheckoutPaymentSection({
                     onClick={() => onSelect(item.id)}
                     className={`flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left transition-colors ${
                       selected
-                        ? 'border-[#3D8C13] bg-white'
-                        : 'border-[#C88C39]/60 bg-white hover:border-[#C88C39]'
+                        ? 'border-[var(--color-primary)] bg-white'
+                        : 'border-[var(--color-beige-300)] bg-white hover:border-[var(--color-primary)]'
                     }`}
                   >
-                    <span className="text-sm text-[#1F1F1F] sm:text-[15px]">{item.label}</span>
+                    <span className="typography-body text-brand">{item.label}</span>
                     <PaymentMethodIcon id={item.id} />
                   </button>
                 </li>

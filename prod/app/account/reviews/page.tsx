@@ -159,7 +159,7 @@ export default function AccountReviewsPage() {
                 {review.replyText?.trim() ? (
                   <div className="ml-4 mt-5 rounded-lg border border-[#D2B48C]/80 bg-[#FFF6E7] p-4 sm:ml-6 sm:p-5">
                     <div className="flex flex-wrap items-start gap-3">
-                      <ReviewAccountAvatar size="sm" />
+                      <ReviewAccountAvatar />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <span className="text-sm font-medium text-black">

@@ -30,6 +30,7 @@ export type SubmitOrderPayload = {
   items: CartItem[]
   productsTotal: number
   deliveryCost: number
+  comment?: string
 }
 
 function buildOrderSummary(items: CartItem[]) {
@@ -56,6 +57,7 @@ function toStoredOrder(payload: SubmitOrderPayload): StoredOrder {
     date: new Date().toLocaleString('ru-RU'),
     name: payload.contact.fullName.trim(),
     phone: payload.contact.phone.trim(),
+    email: '',
     itemsCount: payload.items.reduce((sum, item) => sum + item.quantity, 0),
     summary: buildOrderSummary(payload.items),
     items: orderItems,
@@ -66,6 +68,7 @@ function toStoredOrder(payload: SubmitOrderPayload): StoredOrder {
     address: formatAddress(payload.address),
     paymentMethod: paymentLabel,
     deliveryTime: `${payload.deliveryTime.date}, ${payload.deliveryTime.time}`,
+    comment: payload.comment?.trim() ?? '',
   }
 }
 

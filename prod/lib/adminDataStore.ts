@@ -19,6 +19,7 @@ export type StoredOrder = {
   date: string
   name: string
   phone: string
+  email?: string
   itemsCount: number
   summary: string
   items?: StoredOrderItem[]
@@ -29,6 +30,7 @@ export type StoredOrder = {
   address: string
   paymentMethod: string
   deliveryTime: string
+  comment?: string
 }
 
 export type StoredContactLead = {

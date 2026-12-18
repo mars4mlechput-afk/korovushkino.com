@@ -85,10 +85,14 @@ export default function BasketProductCard({
         >
           <FormattedText text={description} />
         </TaggedHeading>
-        <div className="mt-4 space-y-1 typography-body font-medium text-secondary leading-[1.4]">
-          <p>На 100 гр<br className="block" />{nutritionPer100}</p>
-          <p>{calories}</p>
-        </div>
+        
+        {nutritionPer100 && calories && (
+          <div className="mt-4 space-y-1 typography-body font-medium text-secondary leading-[1.4]">
+            <p>На 100 гр<br className="block" />{nutritionPer100}</p>
+            <p>{calories}</p>
+          </div>
+        )}
+
         <p className="mt-6 typography-h2 font-medium text-brand">
           {price.toLocaleString('ru-RU')} ₽{' '}
           <span className="typography-body-large font-normal text-secondary">/ 1 шт</span>

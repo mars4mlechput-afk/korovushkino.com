@@ -5,7 +5,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import CheckoutAddressSection from '@/components/checkout/CheckoutAddressSection'
 import CheckoutCartSection from '@/components/checkout/CheckoutCartSection'
-import CheckoutContactSection from '@/components/checkout/CheckoutContactSection'
+import CheckoutContactSection, {
+  isPhoneValid,
+} from '@/components/checkout/CheckoutContactSection'
 import CheckoutDeliveryTimeSection from '@/components/checkout/CheckoutDeliveryTimeSection'
 import CheckoutOrderSummary from '@/components/checkout/CheckoutOrderSummary'
 import CheckoutPaymentSection from '@/components/checkout/CheckoutPaymentSection'
@@ -82,7 +84,7 @@ function buildCheckoutFieldErrors({
   return {
     contact: {
       fullName: !contact.fullName.trim(),
-      phone: !contact.phone.trim(),
+      phone: !isPhoneValid(contact.phone),
     },
     address:
       !address ||
@@ -118,6 +120,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [showValidationErrors, setShowValidationErrors] = useState(false)
+  const [comment, setComment] = useState('')
 
   useEffect(() => {
     setHydrated(true)
@@ -145,6 +148,37 @@ export default function CheckoutPage() {
     }
   }, [hydrated, items.length, router, submitted])
 
+
+  
+  const [isBottomBarVisible, setIsBottomBarVisible] = useState(false)
+
+  
+  useEffect(() => {
+    if (!hydrated) return
+
+    const target = document.getElementById('checkout-summary')
+
+    if (!target) {
+      setIsBottomBarVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsBottomBarVisible(!entry.isIntersecting)
+      },
+      {
+        threshold: 0,
+      }
+    )
+
+    observer.observe(target)
+
+    return () => observer.disconnect()
+  }, [hydrated])
+
+
+
   const productsTotal = useMemo(() => getTotalPrice(), [getTotalPrice, items])
 
   const deliveryQuote = useMemo<DeliveryQuote>(() => {
@@ -158,7 +192,7 @@ export default function CheckoutPage() {
   const canSubmit =
     items.length > 0 &&
     contact.fullName.trim() !== '' &&
-    contact.phone.trim() !== '' &&
+    isPhoneValid(contact.phone) &&
     address !== null &&
     deliveryTime !== null &&
     paymentMethod !== null &&
@@ -238,6 +272,12 @@ export default function CheckoutPage() {
       return
     }
 
+    if (!isPhoneValid(contact.phone)) {
+      setShowValidationErrors(true)
+      showToast('Введите корректный номер телефона')
+      return
+    }
+
     setShowValidationErrors(false)
 
     setSubmitting(true)
@@ -250,6 +290,7 @@ export default function CheckoutPage() {
         items,
         productsTotal,
         deliveryCost: deliveryQuote.cost,
+        comment: comment.trim(),
       })
       clearCart()
       setSubmitted(true)
@@ -391,10 +432,36 @@ export default function CheckoutPage() {
                 onSelect={handlePaymentSelect}
                 invalid={showValidationErrors && fieldErrors.payment}
               />
+              
+              <div className="rounded-xl bg-[var(--color-beige-200)] p-4 border border-[var(--color-beige-300)]">
+                <p
+                  className="mb-2 typography-body-large text-brand mb-4"
+                >
+                  Комментарий к заказу
+                  <span className="ml-2 typography-body font-normal text-secondary">
+                    Необязательно
+                  </span>
+                </p>
+
+                <textarea
+                  id="order-comment"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  maxLength={200}
+                  rows={4}
+                  placeholder="Например, пожелания по доставке или дополнительная информация..."
+                  className="w-full rounded-lg resize-none bg-white border border-[var(--color-beige-300)] p-3 text-md font-normal text-brand outline-none transition-colors placeholder:text-secondary focus:border-[var(--color-primary)]"
+                />
+
+                <p className="mt-1 text-right typography-body font-normal text-secondary">
+                  {comment.length}/200
+                </p>
+              </div>
+
             </div>
 
-            <div className="lg:col-span-5 xl:col-span-4">
-              <CheckoutOrderSummary
+            <div className="lg:col-span-5 xl:col-span-4" id="checkout-summary">
+              <CheckoutOrderSummary          
                 productsTotal={productsTotal}
                 deliveryQuote={deliveryQuote}
                 onSubmit={handleSubmit}
@@ -404,26 +471,32 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C88C39]/60 bg-[#FFF6E7]/95 p-4 backdrop-blur-sm lg:hidden">
-            <div className="container flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-xs text-[#232326]/70">К оплате</p>
-                <p className="text-base font-semibold text-[#1F1F1F]">
-                  {deliveryQuote.cost === null
-                    ? '—'
-                    : `${(productsTotal + deliveryQuote.cost).toLocaleString('ru-RU')} ₽`}
-                </p>
+          
+          {isBottomBarVisible && (
+            <div className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-[var(--color-beige-300)] rounded-t-xl px-1 py-6 lg:hidden">
+              <div className="container flex items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="typography-body font-normal text-secondary">
+                    К оплате
+                  </p>
+                  <p className="typography-body-large font-medium text-brand">
+                    {deliveryQuote.cost === null
+                      ? '—'
+                      : `${(productsTotal + deliveryQuote.cost).toLocaleString('ru-RU')} ₽`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSubmit}
+                  disabled={!canSubmit || submitting}
+                  className="shrink-0 rounded-lg bg-primary hover:bg-primary-hover px-5 py-3 typography-body font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {submitting ? '…' : 'Оформить заказ'}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={!canSubmit || submitting}
-                className="shrink-0 rounded-lg bg-[#3D8C13] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#367c11] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {submitting ? '…' : 'Оформить заказ'}
-              </button>
             </div>
-          </div>
+          )}
+
 
           <div className="h-24 lg:hidden" aria-hidden />
         </div>

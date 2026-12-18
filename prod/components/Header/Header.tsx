@@ -19,7 +19,7 @@ export default function Header() {
   const headerIcons = {
     cart: '/images/header/icon-cart.svg',
     burger: '/images/header/burger.svg',
-    logo: '/images/header/logo.svg',
+    logo: '/images/logo-full.svg',
   }
 
 const pathname = usePathname()
@@ -30,9 +30,9 @@ const CompanyTag = pathname === '/' ? 'h1' : 'span'
       <header className="fixed w-full z-50 shrink-0 bg-primary rounded-b-2xl">
         <div className="container">
           <div className="flex h-[80px] items-center justify-between gap-4 md:h-[84px] md:gap-6">
-            <div className="contents lg:flex lg:gap-[8px] lg:items-center">
-            <Link href="/">
-              <Image src={headerIcons.logo} alt="Логотип Коровушкино" width={64} height={80}></Image>
+            <div className="contents lg:flex lg:gap-[8px] lg:items-center h-full">
+            <Link href="/" className="h-full flex items-end">
+              <Image src={headerIcons.logo} alt="Логотип Коровушкино" width={64} height={70} className="max-w-[64px] max-h-[75px]"></Image>
             </Link>
             
             <Link href="/" className="shrink-0 text-[28px] font-bold leading-none tracking-[-0.03rem] text-[#FFFFFF] lg:mt-[12px]">

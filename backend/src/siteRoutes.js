@@ -41,14 +41,23 @@ router.post(
     const order = req.body;
     const name = String(order?.name || "").trim();
     const phone = String(order?.phone || "").trim();
+    const comment =
+    typeof order?.comment === "string"
+      ? order.comment.trim().slice(0, 200)
+      : "";
 
-    if (!name || !phone) {
+    const phonePattern = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
+
+    if (!name || !phonePattern.test(phone)) {
       return res.status(400).json({
-        error: "Некорректные данные заказа",
+        ok: false,
+        error: "Укажите корректное имя и номер телефона",
       });
     }
 
-    const email = req.user?.email || req.user?.login || null;
+    const email = String(req.user?.email || req.user?.login || "")
+      .trim()
+      .toLowerCase();
 
     try {
       const saved = await appendOrder({
@@ -56,6 +65,7 @@ router.post(
         name,
         phone,
         email,
+        comment
       });
 
       return res.json({ ok: true, order: saved });
