@@ -18,7 +18,7 @@ export default function HomePageContent() {
   return (
     <div className="min-h-screen">
       <section
-        className="relative bg-cover bg-center bg-no-repeat bg-[position-y:15%] pb-8 pt-8 sm:pb-20 sm:pt-10 h-[85vh] flex items-end rounded-b-2xl overflow-clip"
+        className="relative bg-cover bg-center sm:bg-top bg-no-repeat pb-8 pt-8 sm:pb-20 sm:pt-10 h-[85vh] flex items-end rounded-b-2xl overflow-clip"
         style={{ backgroundImage: `url('${hero.backgroundImage}')`}}
         aria-label={hero.backgroundImageAlt}
       >
