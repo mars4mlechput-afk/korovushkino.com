@@ -89,13 +89,13 @@ export default function ContactPageContent() {
                     <div className="flex flex-col gap-2.5">
                       <a
                         href={contact.phoneHref}
-                        className="bg-primary border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg hover:text-primary"
+                        className="bg-primary hover:bg-primary-hover border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg"
                       >
                         {contact.phoneDisplay}
                       </a>
                       <a
                         href={`mailto:${contact.email}`}
-                        className="bg-primary border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg hover:text-primary"
+                        className="bg-primary hover:bg-primary-hover border border-[var(--color-beige-300)] px-4 py-4 text-center typography-body-large font-medium text-white rounded-lg"
                       >
                         {contact.email}
                       </a>
